@@ -131,8 +131,14 @@ ol.steps{padding-left:0;margin:0;list-style:none;counter-reset:s}
 .wk i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font:600 15px/1 Figtree,sans-serif;color:var(--ink);background:radial-gradient(closest-side,var(--bg) calc(100% - 4px),#0000 calc(100% - 3px)),conic-gradient(var(--ink) var(--p),var(--line) 0)}
 .wk .hit i{background:var(--ink);color:var(--inv)}.wk [aria-current]{background:var(--panel);color:var(--ink)}.wk [aria-current]:not(.hit) i{background:radial-gradient(closest-side,var(--panel) calc(100% - 4px),#0000 calc(100% - 3px)),conic-gradient(var(--ink) var(--p),#555 0)}
 .stk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;border-block:1px solid var(--line);margin-top:14px;padding:14px 0;font-size:14px;color:var(--soft)}.stk strong{display:block;letter-spacing:-.03em;font:600 28px/1.1 var(--show);color:var(--ink)}
-#water{border-top:1px solid var(--line);margin-top:28px;padding-top:22px}#water .big2{display:flex;align-items:baseline;gap:8px;color:var(--soft)}#water strong{letter-spacing:-.03em;font:600 44px/1 var(--show);color:var(--ink)}
-#water .wbar{display:block;height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:12px 0 10px}#water .wbar::before{content:"";display:block;height:100%;width:var(--w);background:var(--ink);transition:width .3s}
+#water{display:grid;grid-template-columns:124px minmax(0,1fr);gap:4px 22px;align-items:center;border-block:1px solid var(--line);margin:0 0 28px;padding:22px 0}#water[hidden]{display:none}#wbtn,#wo{grid-column:1/-1}#wbtn .chips{margin-top:12px}
+#cup{border:0;border-radius:12px;background:none;padding:0;height:auto;width:124px}#cup svg{display:block;width:100%;overflow:visible}#cup .o{fill:none;stroke:var(--ink);stroke-width:5;stroke-linejoin:round;stroke-linecap:round}#cup .a{fill:var(--ink)}#cup .b{fill:#8a8a8a}#cupt path{stroke:#808080;stroke-width:3;stroke-linecap:round}
+#cupw{transform:translateY(246px);transition:transform 1.4s cubic-bezier(.3,.1,.2,1)}#cupw path{animation:wave 3.2s linear infinite}#cupw .b{animation-duration:4.6s;animation-direction:reverse}@keyframes wave{to{transform:translateX(100px)}}
+#cupp{fill:var(--ink);opacity:0;transform-origin:50% 0;transform:scaleY(0)}#cup.pour #cupp{animation:pour 1.3s ease-in}@keyframes pour{0%{opacity:1;transform:scaleY(0)}30%,75%{opacity:1;transform:scaleY(1)}100%{opacity:0;transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){#cupw{transition:none}#cupw path,#cup.pour #cupp{animation:none}}
+#water strong{display:block;letter-spacing:-.03em;font:600 44px/1.05 var(--show);color:var(--ink)}#wt p{margin:4px 0 0;color:var(--soft);font-size:15px}
+#p-acc{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#p-acc span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:4px 11px 4px 8px;font-size:14px;font-weight:600}#p-acc svg{width:16px;height:16px;fill:currentColor}#p-acc .medal{background:var(--ink);border-color:var(--ink);color:var(--inv)}#p-acc small{font-size:14px;color:var(--soft)}
+#mc-p{margin-top:12px}#mr .mac{grid-template-columns:repeat(4,1fr)}#mr .k{grid-column:1/-1}
 #wo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}#wo[hidden]{display:none}
 .rm{display:flex;align-items:center;gap:12px;min-height:56px;border-top:1px solid var(--line)}.rm label:first-child{display:flex;align-items:center;gap:12px;flex:1;font-weight:500}.rm input[type=checkbox]{width:22px;height:22px;accent-color:var(--ink);flex:none}#rm-l{margin-top:14px}#rem input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;height:46px;padding-block:0}#rem .gs input{width:100%;max-width:100%}.rm input[type=time],.rm select{width:auto}#rem .rm input[type=time]{width:118px;flex:none}
 #cook{width:min(820px,calc(100vw - 24px))}#cook p.s{font:500 clamp(28px,5vw,42px)/1.25 var(--show);min-height:5em;margin:20px 0}
@@ -155,7 +161,7 @@ ol.steps{padding-left:0;margin:0;list-style:none;counter-reset:s}
 #ob .ava{width:132px;height:132px;margin:0 auto 26px}#ob .gs{grid-template-columns:1fr 1fr}#ob .end{margin-top:auto;padding-top:24px;flex-wrap:nowrap}#ob .end .go{flex:1;justify-content:center;min-height:52px}#ob .mac{grid-template-columns:repeat(4,1fr)}#ob .mac .k{grid-column:1/-1}#ob .err{margin:14px 0 0;font-weight:600}
 @media(prefers-reduced-motion:no-preference){.obs{animation:obs .35s ease-out}@keyframes obs{from{opacity:0;transform:translateX(24px)}}}
 /* profile */
-.who{display:grid;grid-template-columns:104px minmax(0,1fr);gap:20px;align-items:center}.ava{position:relative;width:104px;height:104px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;cursor:pointer;color:var(--soft);font-size:14px;text-align:center}.ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ava b{letter-spacing:-.03em;font:600 48px/1 var(--show);color:var(--ink)}.ava:focus-within{outline:2px solid var(--ink);outline-offset:3px}
+.who{display:grid;grid-template-columns:104px minmax(0,1fr);gap:20px;align-items:start}.ava{position:relative;width:104px;height:104px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;cursor:pointer;color:var(--soft);font-size:14px;text-align:center}.ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ava b{letter-spacing:-.03em;font:600 48px/1 var(--show);color:var(--ink)}.ava:focus-within{outline:2px solid var(--ink);outline-offset:3px}
 #p-name{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:4px 0;letter-spacing:-.03em;font:600 34px/1.2 var(--show);width:100%}.who p{margin:6px 0 0;color:var(--soft)}
 .sec{border-top:1px solid var(--line);padding:24px 0 0;margin-top:32px}#wnow{letter-spacing:-.03em;font:600 76px/1 var(--show);display:block;margin-top:12px}#wsay{margin:16px 0 0;color:var(--soft)}
 .wadd{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:18px}.wadd input{padding-inline:10px}
@@ -164,7 +170,7 @@ ol.steps{padding-left:0;margin:0;list-style:none;counter-reset:s}
 .wrow{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);min-height:48px}.wrow b{margin-left:auto}
 /* tdee */
 summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:44px;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:26px;font-weight:300}details[open]>summary::after{content:"−"}
-#tdee .chips{margin-top:10px}#tr .mac{grid-template-columns:repeat(4,1fr)}#tr .k{grid-column:1/-1}
+#tdee .chips{margin-top:10px}
 /* barcode */
 .cam{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--panel);display:grid;place-items:center;text-align:center;margin:14px 0}.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cam p{margin:0;padding:0 24px;color:var(--soft)}
 .cam.live::after{content:"";position:absolute;inset:28% 8%;border:2px solid #fff;border-radius:10px;box-shadow:0 0 0 999px #0007}
@@ -187,7 +193,7 @@ dialog h2{font-size:32px;margin-bottom:8px}
 @media(max-width:700px){.det,.hero{grid-template-columns:minmax(0,1fr)}.hero svg{order:-1;max-height:250px}.det .pic{position:static;aspect-ratio:1}
 .finder{padding-block:14px}.finder .top{grid-template-columns:minmax(0,1fr) auto}#ftog{display:block}.finder.shut #more{display:none}
 #grid{grid-template-columns:1fr 1fr;gap:24px 12px}.card h3{font-size:16px}.row{grid-template-columns:1fr;gap:0}
-.mac,#ob .mac,#tr .mac{grid-template-columns:repeat(4,1fr);gap:16px 12px}.mac>div:not(.k) strong,.m3 strong{font-size:24px}.mac .k{grid-column:1/-1}.g,.gs{grid-template-columns:1fr 1fr}.ei{grid-template-columns:72px minmax(0,1fr) 44px;margin-bottom:14px}.ei>:nth-child(3){grid-row:1;grid-column:1/3}.ei>:nth-child(4){grid-row:1;grid-column:3}}
+.mac,#ob .mac,#mr .mac{grid-template-columns:repeat(4,1fr);gap:16px 12px}.mac>div:not(.k) strong,.m3 strong{font-size:24px}.mac .k{grid-column:1/-1}.g,.gs{grid-template-columns:1fr 1fr}.ei{grid-template-columns:72px minmax(0,1fr) 44px;margin-bottom:14px}.ei>:nth-child(3){grid-row:1;grid-column:1/3}.ei>:nth-child(4){grid-row:1;grid-column:3}}
 @media(prefers-reduced-motion:no-preference){.card .pic img{transition:transform .4s}.card a:hover img{transform:scale(1.03)}}
 /* iPhone app */
 body:has(textarea:focus,input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=date]):focus) nav{visibility:hidden}
@@ -243,6 +249,8 @@ dialog{max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-
   <div class="dayn"><button id="d-prev" aria-label="Previous day">‹</button><div><h2 id="d-name"></h2><p id="d-date"></p></div><button id="d-next" aria-label="Next day">›</button></div>
   <div id="cal"></div>
   <div id="sum"></div>
+  <div id="water" hidden><button id="cup" type="button"><svg viewBox="0 0 200 250" aria-hidden="true"><defs><clipPath id="cupc"><path d="M22 12H178L163 226Q161 240 147 240H53Q39 240 37 226Z"/></clipPath></defs><g clip-path="url(#cupc)"><rect id="cupp" x="93" y="-6" width="14" height="250" rx="7"/><g id="cupw"><path class="b" d="M-200 6Q-175-4-150 6T-100 6T-50 6T0 6T50 6T100 6T150 6T200 6T250 6T300 6V290H-200Z"/><path class="a" d="M-200 9Q-175 18-150 9T-100 9T-50 9T0 9T50 9T100 9T150 9T200 9T250 9T300 9V290H-200Z"/></g></g><g id="cupt"></g><path class="o" d="M14 8H186L170 228Q168 246 150 246H50Q32 246 30 228Z"/></svg></button><div><h3>Water</h3><div id="wt"></div></div>
+    <div id="wbtn"></div><form id="wo" hidden><label class="vh" for="wo-n">Amount</label><input id="wo-n" type="number" inputmode="decimal" step="any" min="0"><button>Add</button></form></div>
   <form id="lf"><label class="f" for="lt">What did you eat?</label><textarea id="lt" rows="2" placeholder="Two eggs on buttered sourdough and a flat white"></textarea>
     <div class="ln"><label class="vh" for="lm">Meal</label><select id="lm"><option value="">Any meal</option><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snacks</option></select><label class="btn"><input type="file" id="lp" class="vh" accept="image/*"><span id="lpt">Add photo</span></label><button type="button" id="scanb">Scan barcode</button><button class="go"><span class="wa">Log it</span><span class="na">Add food</span></button></div></form>
   <div id="lq" aria-live="polite"></div>
@@ -250,12 +258,11 @@ dialog{max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-
   <div id="meals"></div>
   <p style="margin:12px 0 0"><button class="link" id="byhand" style="padding:0">Enter numbers yourself</button></p>
   <p class="fine"><span class="wa">Claude's numbers are estimates. </span>Tap anything you logged to correct it.</p>
-  <div id="water" hidden><h3 style="margin-bottom:8px">Water</h3><div id="wt"></div><form id="wo" hidden><label class="vh" for="wo-n">Amount</label><input id="wo-n" type="number" inputmode="decimal" step="any" min="0"><button>Add</button></form></div>
 </main></section>
 <section id="v-profile" hidden><main class="wrap narrow"><h2 class="vh">Profile</h2>
   <p id="p-off" hidden>Your profile needs you to be signed in to Claude, with permission to edit this app.</p>
   <div class="who"><label class="ava"><input type="file" id="p-pic" class="vh" accept="image/*" aria-label="Choose your profile photo"><span id="p-ph">Add photo</span></label>
-    <div><label class="vh" for="p-name">Your name</label><input id="p-name" maxlength="40" autocomplete="off" placeholder="Your name"><p id="p-sub"></p><button class="link" id="p-rm" style="padding:0" hidden>Remove photo</button></div></div>
+    <div><label class="vh" for="p-name">Your name</label><input id="p-name" maxlength="40" autocomplete="off" placeholder="Your name"><p id="p-sub"></p><div id="p-acc"></div><button class="link" id="p-rm" style="padding:0" hidden>Remove photo</button></div></div>
   <div style="margin-top:20px"><div class="chips" id="t-unit" role="group" aria-label="Units"><button type="button" data-v="us">lb, ft</button><button type="button" data-v="m">kg, cm</button></div><p id="p-set" style="margin:14px 0 0"><button class="link" style="padding:0">Set up step by step</button></p></div>
   <div class="sec"><h3>Claude AI</h3><div class="na"><p class="fine">Connect Claude to turn cooking videos, PDF recipe books and photos into recipes, and to work out the calories in anything you write down or photograph. You need your own Claude API key. Claude charges your developer account for what you use, usually a few cents a recipe.</p><p style="margin:14px 0 0"><button type="button" class="go" onclick="native.connect()">Connect Claude</button></p></div><div class="wa"><p class="fine">Connected. Videos, links, PDFs, photos and meal estimates are on. Each one uses a little of your Claude credit.</p><p style="margin:14px 0 0"><button type="button" class="link" style="padding:0" onclick="native.disconnect()">Disconnect</button></p></div></div>
   <div class="sec" id="wsec"><h3>Weight</h3><strong id="wnow"></strong><p id="wsay"></p>
@@ -264,18 +271,25 @@ dialog{max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-
     <div id="wch"></div>
     <label class="f" style="margin-top:18px"><span id="w-gl">Goal weight</span><input type="number" inputmode="decimal" step="any" min="0" id="w-g" placeholder="Not set"></label><p class="fine" id="w-gn"></p>
     <details id="whist"><summary><b>All weigh-ins</b></summary><div id="wlist"></div></details></div>
-  <form class="sec" id="goal"><h3>Daily goal</h3><p class="fine">Type your own numbers, or let the TDEE calculator below work them out. Your Log counts down from these.</p><div class="gs"><label class="f">Calories<input type="number" inputmode="numeric" min="0" id="g-kcal" placeholder="Not set"></label><label class="f">Protein, g<input type="number" inputmode="numeric" min="0" id="g-protein" placeholder="Not set"></label><label class="f">Carbs, g<input type="number" inputmode="numeric" min="0" id="g-carbs" placeholder="Not set"></label><label class="f">Fat, g<input type="number" inputmode="numeric" min="0" id="g-fat" placeholder="Not set"></label><label class="f">Fiber, g<input type="number" inputmode="numeric" min="0" id="g-fiber" placeholder="Not set"></label></div></form>
-  <div class="sec" id="wgsec"><h3>Water goal</h3><p class="fine" id="wg-t"></p><label class="f" style="margin-top:12px"><span id="wg-l">Water a day</span><input type="number" inputmode="decimal" step="any" min="0" id="wg"></label><p id="wg-r" style="margin:10px 0 0" hidden><button type="button" class="link" style="padding:0" id="wg-s"></button></p></div>
-  <div class="sec" id="rem" hidden><h3>Reminders</h3><p class="fine">Mise skips a reminder once you've logged that meal or reached your water goal.</p><div id="rm-l"></div><p class="fine" id="rm-m" role="status"></p></div>
   <div class="sec" id="tdee"><h3>TDEE calculator</h3>
-    <p class="fine" style="margin-top:0">Your TDEE is roughly how many calories you burn in a day. Fill this in to find yours and turn it into a daily goal.</p>
+    <p class="fine" style="margin-top:0">Your TDEE is roughly how many calories you burn in a day. Fill this in and the macro and water calculators below use it too.</p>
     <div class="gs" style="grid-template-columns:1fr 1fr"><label class="f">Sex<select id="t-sex"><option value="">Choose</option><option value="f">Female</option><option value="m">Male</option></select></label><label class="f">Age<input type="number" inputmode="numeric" id="t-age" min="18" max="100"></label>
       <label class="f" id="t-us1">Height, ft and in<span class="two" style="gap:6px"><input type="number" inputmode="numeric" id="t-ft" min="3" max="8" aria-label="Height, feet"><input type="number" inputmode="decimal" id="t-in" min="0" max="11.9" step="any" aria-label="Height, inches"></span></label><label class="f" id="t-m1">Height, cm<input type="number" inputmode="decimal" step="any" id="t-cm"></label>
       <label class="f"><span id="t-wl">Weight, lb</span><input type="number" inputmode="decimal" step="any" id="t-w"></label></div>
     <label class="f" style="margin-top:10px">How active are you?<select id="t-act"><option value="1.2">Mostly sitting, little exercise</option><option value="1.375">Light exercise 1 to 3 days a week</option><option value="1.55">Moderate exercise 3 to 5 days a week</option><option value="1.725">Hard exercise 6 to 7 days a week</option><option value="1.9">Very hard exercise or a physical job</option></select></label>
-    <label class="f" style="margin-top:10px">What do you want to do?<select id="t-aim"><option value="0.8">Lose weight</option><option value="0.9">Lose weight slowly</option><option value="1">Stay the same</option><option value="1.1">Gain weight slowly</option></select></label>
     <div id="tr" aria-live="polite"></div>
   </div>
+  <div class="sec" id="mcalc"><h3>Macro calculator</h3><p class="fine" style="margin-top:0">Choose what you want your body to do. Mise works out the calories, protein, carbs, fat and fiber for it.</p>
+    <div id="mc-p" role="group" aria-label="Body goal"></div>
+    <label class="f" style="margin-top:10px">How do you like to eat?<select id="mc-s"><option value="bal">Balanced</option><option value="low">Fewer carbs, more fat</option><option value="high">More carbs, less fat</option></select></label>
+    <div id="mr" aria-live="polite"></div></div>
+  <form class="sec" id="goal"><h3>Daily goal</h3><p class="fine">Type your own numbers, or let the macro calculator above work them out. Your Log counts down from these.</p><div class="gs"><label class="f">Calories<input type="number" inputmode="numeric" min="0" id="g-kcal" placeholder="Not set"></label><label class="f">Protein, g<input type="number" inputmode="numeric" min="0" id="g-protein" placeholder="Not set"></label><label class="f">Carbs, g<input type="number" inputmode="numeric" min="0" id="g-carbs" placeholder="Not set"></label><label class="f">Fat, g<input type="number" inputmode="numeric" min="0" id="g-fat" placeholder="Not set"></label><label class="f">Fiber, g<input type="number" inputmode="numeric" min="0" id="g-fiber" placeholder="Not set"></label></div></form>
+  <div class="sec" id="wcalc"><h3>Water calculator</h3><p class="fine" style="margin-top:0" id="wc-n"></p>
+    <div class="gs" style="grid-template-columns:1fr 1fr"><label class="f">Exercise on a usual day<select id="wc-x"><option value="0">None</option><option value="30">About 30 minutes</option><option value="60">About an hour</option><option value="90">90 minutes or more</option></select></label><label class="f">Weather<select id="wc-h"><option value="">Mild or indoors</option><option value="1">Hot or humid</option></select></label></div>
+    <div id="wr2" aria-live="polite"></div>
+    <div class="gs" style="grid-template-columns:1fr 1fr"><label class="f"><span id="wg-l">My water goal</span><input type="number" inputmode="decimal" step="any" min="0" id="wg"></label><label class="f"><span id="wb-l">My bottle holds</span><input type="number" inputmode="decimal" step="any" min="0" id="wb"></label></div>
+    <p class="fine" id="wb-n"></p></div>
+  <div class="sec" id="rem" hidden><h3>Reminders</h3><p class="fine">Mise skips a reminder once you've logged that meal or reached your water goal.</p><div id="rm-l"></div><p class="fine" id="rm-m" role="status"></p></div>
   <p class="fine" style="margin-top:28px">Your photo, weight and details are saved on this iPhone.</p>
 </main></section>
 <section id="v-week" hidden><main class="wrap narrow"><h2 class="big">This week</h2><div id="picks"></div><div id="plan"></div></main></section>
@@ -797,7 +811,7 @@ function drawWeek(){
 let goal={},gd=false;
 $('picks').onchange=async e=>{const id=e.target.dataset.day;if(id)try{await db.doc('picks/'+id).update({day:e.target.value})}catch(x){dbErr(x)}};
 $('goal').onsubmit=e=>e.preventDefault();
-$('goal').onchange=async()=>{if(!db||!gd){toast('Still loading. Try that again in a moment.');return}goal=Object.fromEntries(MAC.map(([k])=>[k,Math.round(num($('g-'+k).value))]));drawWeek();drawLog();try{await db.doc(uid?'data/users/'+uid+'/goal':'list/goal').set(goal)}catch(x){dbErr(x)}};
+$('goal').onchange=async()=>{if(!db||!gd){toast('Still loading. Try that again in a moment.');return}const was=num(goal.was)||num(goal.kcal);goal=Object.fromEntries(MAC.map(([k])=>[k,Math.round(num($('g-'+k).value))]));if(was)goal.was=was;drawWeek();drawLog();try{await db.doc(uid?'data/users/'+uid+'/goal':'list/goal').set(goal)}catch(x){dbErr(x)}};
 $('picks').onclick=e=>{const{id,d}=e.target.dataset;if(!d)return;const n=Math.max(1,num(picks[id].servings,1)+ +d);scale[id]=n;setServ(id,n);drawWeek();[...$('picks').querySelectorAll('[data-d]')].find(b=>b.dataset.id===id&&b.dataset.d===d)?.focus()};
 let saving=false,dirty=false;
 async function saveTicks(){dirty=true;if(saving)return;saving=true;while(dirty){dirty=false;try{await db.doc('list/ticks').set({t:{...ticks}})}catch(e){dbErr(e)}}saving=false}
@@ -819,7 +833,7 @@ const on=d=>Object.entries(days[d]||{}).filter(([,e])=>e).map(([id,e])=>({...ent
 const total=(es,k)=>es.reduce((a,e)=>a+e[k],0),newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function watchLog(from){logFrom=from;logStop?.();logStop=db.collection('data/users/'+uid).where('date','>=',from).onSnapshot(s=>{days={};meta={};for(const x of s.docs){const v=x.data();days[v.date]=v.e||{};meta[v.date]={g:num(v.g),wg:num(v.wg),w:v.w||{}}}if(!s.metadata.fromCache)logReady=true;drawLog()},e=>{console.error(e);logOff=true;drawLog()})}
 // one document per day; entries merge by id, null marks a deleted one
-function saveDay(d,patch,water){const x={...(patch?{e:patch}:{}),...(water?{w:water}:{}),...(d===today()?{g:num(goal.kcal),wg:waterGoal()}:{})};const p=chain.then(async()=>{if(!uid)throw{code:'unavailable'};const ref=db.doc('data/users/'+uid+'/'+d),s=await ref.get();if(s.exists)await ref.update(x);else{if(s.metadata.fromCache)throw{code:'unavailable'};await ref.set({date:d,e:{},...x})}});chain=p.catch(()=>{});return p}
+function saveDay(d,patch,water){const x={...(patch?{e:patch}:{}),...(water?{w:water}:{}),...(d===today()?{g:num(goal.kcal),wg:waterGoal()}:{})};const p=chain.then(async()=>{if(!uid)throw{code:'unavailable'};const ref=db.doc('data/users/'+uid+'/'+d),s=await ref.get();if(s.exists)await ref.update(water&&!x.wg&&!s.data().wg?{...x,wg:waterGoal()}:x);else{if(s.metadata.fromCache)throw{code:'unavailable'};await ref.set({date:d,e:{},g:num(goal.kcal),wg:waterGoal(),...x})}});chain=p.catch(()=>{});return p}
 const addEntries=(d,es)=>{const at=Date.now();return saveDay(d,Object.fromEntries(es.map((e,i)=>[newId()+i,{...entry(e),at:at+i}])))};
 async function logRecipe(r){try{await addEntries(today(),[{name:r.title,amount:'1 serving',basis:'From your saved recipe.',meal:mealNow(),kcal:r.kcal,protein:r.protein,carbs:r.carbs,fat:r.fat,fiber:r.fiber,by:'recipe'}]);toast(r.title+' logged for today')}catch(e){dbErr(e)}}
 function drawLog(){
@@ -832,10 +846,11 @@ function drawLog(){
   $('again').innerHTML=ag.length?`<div class="chips" role="group" aria-label="Log again">${ag.map(({e})=>`<button data-ag="${esc(e.name.toLowerCase())}">+ ${esc(e.name)}</button>`).join('')}</div>`:'';
   $('again').onclick=async e=>{const s=seen[e.target.dataset.ag];if(!s)return;try{await addEntries(cur(),[{...s.e,meal:cur()===today()?mealNow():s.e.meal}]);toast(s.e.name+' logged again')}catch(x){dbErr(x)}};
   $('meals').innerHTML=logOff?'<p>Your food log needs you to be signed in to Claude, with permission to edit this app.</p>':!logReady&&!es.length?'<p class="fine">Loading your log…</p>':es.length?MEALS.map(m=>{const x=es.filter(e=>e.meal===m);return x.length?`<div class="mealh"><h3>${m}</h3><span>${fmt(total(x,'kcal'))} cal</span></div>${x.map(e=>`<button class="ent" data-e="${esc(e.id)}"><b>${esc(e.name)}</b><em>${fmt(e.kcal)}</em><small>${esc(e.amount?e.amount+', ':'')}${e.protein} g protein, ${e.carbs} g carbs, ${e.fat} g fat${fibT(e.fiber)}</small></button>`).join('')}`:''}).join(''):'<p class="fine">Nothing logged yet. Scan a barcode, or write what you ate<span class="na"> and add its numbers</span><span class="wa"> in your own words</span>.</p>';
-  drawCal();drawWater();remind()}
+  drawCal();drawWater();drawAcc();remind()}
 /* ---------- calendar and streaks ---------- */
 // a day counts when its calories land within 10% of that day's goal, so eating far too little never counts as a win
-const goalOn=d=>d===today()?num(goal.kcal):meta[d]?.g||num(goal.kcal),kOn=d=>total(on(d),'kcal'),hit=d=>{const g=goalOn(d),k=kOn(d);return!!(g&&k&&Math.abs(k-g)<=g*.1)};
+// days logged before each day kept its own goal are judged by the goal from back then (goal.was), so a new goal never undoes an old streak
+const goalOn=d=>d===today()?num(goal.kcal):meta[d]?.g||num(goal.was)||num(goal.kcal),kOn=d=>total(on(d),'kcal'),hit=d=>{const g=goalOn(d),k=kOn(d);return!!(g&&k&&Math.abs(k-g)<=g*.1)};
 const drunk=d=>Object.values(meta[d]?.w||{}).reduce((a,n)=>a+num(n),0),wet=d=>drunk(d)>=(d===today()?waterGoal():meta[d]?.wg||waterGoal())-1;
 // today only adds to a streak; it can't break one until it's over
 function streak(ok){const t=today();let d=ok(t)?t:addDays(t,-1),n=0;while(ok(d)){n++;d=addDays(d,-1)}return n}
@@ -858,23 +873,42 @@ $('cal').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{d,cs}
 
 /* ---------- water, kept in millilitres ---------- */
 const OZ=29.5735,uw=()=>me.unit==='us'?'oz':'ml',wT=ml=>fmt(me.unit==='us'?ml/OZ:ml)+' '+uw(),wMl=v=>me.unit==='us'?v*OZ:v;
-// a common rule of thumb: about 33 ml per kg, plus some for hard training
-function waterSug(){const us=me.unit==='us',young=me.age>0&&me.age<18,ml=me.kg&&!young?Math.min(4000,Math.max(1500,me.kg*33+(me.act>=1.7?700:me.act>=1.5?350:0))):1900;return us?Math.round(ml/OZ/4)*4*OZ:Math.round(ml/100)*100}
+// a common rule of thumb: about 33 ml per kg, then more for exercise, heat and a high-protein goal
+const exOf=()=>me.ex??(me.act>=1.7?60:me.act>=1.5?30:0),bottle=()=>num(me.bottle)||(me.unit==='us'?16*OZ:500);
+function waterParts(){const us=me.unit==='us',q=(oz,ml)=>us?oz*OZ:ml,known=me.kg&&!(me.age>0&&me.age<18),b=known?Math.min(3000,Math.max(1500,me.kg*33)):1900,x=exOf()/30;
+  return[[us?Math.round(b/OZ/4)*4*OZ:Math.round(b/50)*50,known?'for your weight':'to start with'],[x*q(12,350),'for exercise'],[me.hot?q(16,500):0,'for the heat'],[known&&planOf(me)[5]?q(8,250):0,'for a higher-protein goal']].filter(p=>p[0])}
+const waterSug=()=>waterParts().reduce((a,p)=>a+p[0],0);
 const waterGoal=()=>num(me.water)||waterSug();
 function drawWater(){
-  const d=cur(),n=drunk(d),g=d===today()?waterGoal():meta[d]?.wg||waterGoal(),s=streak(wet),any=Object.values(meta[d]?.w||{}).some(Boolean);
+  const d=cur(),n=drunk(d),g=d===today()?waterGoal():meta[d]?.wg||waterGoal(),b=bottle(),s=streak(wet),any=Object.values(meta[d]?.w||{}).some(Boolean),lv=k=>240-Math.min(1,k)*216;
   $('water').hidden=logOff;$('wo-n').placeholder=`Amount in ${uw()}`;
-  $('wt').innerHTML=`<div class="big2"><strong>${wT(n)}</strong>of ${wT(g)}</div><i class="wbar" style="--w:${Math.min(100,n/g*100)}%" role="img" aria-label="${Math.round(n/g*100)}% of your water goal"></i><p class="fine" style="margin:0 0 10px">${n>=g-1?'Goal reached.':wT(g-n)+' to go.'}${s?` ${s} day water streak.`:''}</p><div class="chips" role="group" aria-label="Add water">${(me.unit==='us'?[8,12,16]:[250,350,500]).map(x=>`<button data-wa="${x}">+ ${x} ${uw()}</button>`).join('')}<button data-wo aria-expanded="${!$('wo').hidden}">Other</button>${any?'<button class="none" data-wu>Undo last</button>':''}</div>`}
-async function addWater(v){const ml=wMl(v);if(!(ml>0&&ml<=3000)){toast(`Enter an amount up to ${wT(3000)}.`);return false}if(!uid){toast('Still connecting. Try again in a moment.');return false}
-  const d=cur(),was=wet(d);try{await saveDay(d,null,{[newId()]:Math.round(ml*10)/10});toast(!was&&wet(d)?'Water goal reached':wT(ml)+' of water added');return true}catch(e){dbErr(e);return false}}
-$('wt').onclick=async e=>{const x=e.target.dataset;if(x.wa)addWater(+x.wa);else if('wo'in x){$('wo').hidden=!$('wo').hidden;drawWater();if(!$('wo').hidden)$('wo-n').focus()}
+  $('cupw').style.transform=`translateY(${n?lv(n/g)-8:252}px)`;$('cup').setAttribute('aria-label',`Add one bottle, ${wT(b)}. ${Math.round(n/g*100)}% of your water goal`);
+  // a mark on the cup for every bottle
+  let t='';for(let i=1;i*b<g-1&&i<=12;i++){const y=lv(i*b/g),r=176-(y-12)*.07;t+=`<path d="M${r-22} ${y}H${r-6}"/>`}$('cupt').innerHTML=t;
+  const left=Math.ceil((g-n)/b-.05);
+  $('wt').innerHTML=`<strong>${wT(n)}</strong><p>of ${wT(g)}</p><p>${n>=g-1?'Goal reached.':`${left} bottle${left>1?'s':''} to go.`}${s?` ${s} day streak.`:''}</p>`;
+  $('wbtn').innerHTML=`<div class="chips" role="group" aria-label="Add water"><button class="go" data-wa="1">+ Bottle, ${wT(b)}</button><button data-wa=".5">+ Half</button><button data-wo aria-expanded="${!$('wo').hidden}">Other</button>${any?'<button class="none" data-wu>Undo</button>':''}</div>`}
+const pour=()=>{const c=$('cup');c.classList.remove('pour');void c.offsetWidth;c.classList.add('pour')};
+async function addWater(ml){if(!(ml>0&&ml<=3000)){toast(`Enter an amount up to ${wT(3000)}.`);return false}if(!uid){toast('Still connecting. Try again in a moment.');return false}
+  const d=cur(),was=wet(d);try{pour();await saveDay(d,null,{[newId()]:Math.round(ml*10)/10});toast(!was&&wet(d)?'Water goal reached':wT(ml)+' of water added');return true}catch(e){dbErr(e);return false}}
+$('cup').onclick=()=>addWater(bottle());
+$('wbtn').onclick=async e=>{const x=e.target.dataset;if(x.wa)addWater(+x.wa*bottle());else if('wo'in x){$('wo').hidden=!$('wo').hidden;drawWater();if(!$('wo').hidden)$('wo-n').focus()}
   else if('wu'in x){const id=Object.entries(meta[cur()]?.w||{}).filter(([,n])=>n).map(([k])=>k).sort().at(-1);if(id)try{await saveDay(cur(),null,{[id]:null})}catch(y){dbErr(y)}}};
-$('wo').onsubmit=async e=>{e.preventDefault();if(await addWater(num($('wo-n').value))){$('wo-n').value='';$('wo-n').blur();$('wo').hidden=true;drawWater()}};
-function drawWG(){const sug=waterSug(),young=me.age>0&&me.age<18;if(document.activeElement!==$('wg'))$('wg').value=Math.round(me.unit==='us'?waterGoal()/OZ:waterGoal());
-  $('wg-l').textContent=`Water a day, ${uw()}`;$('wg-t').textContent=(me.kg&&!young?`Based on your weight and activity, about ${wT(sug)} a day is a reasonable target.`:`${wT(sug)} a day is a common starting point.`)+' You may need more in heat or hard training. If a doctor limits your fluids, follow their number.';
-  $('wg-r').hidden=!num(me.water)||Math.abs(me.water-sug)<1;$('wg-s').textContent='Use '+wT(sug)}
+$('wo').onsubmit=async e=>{e.preventDefault();if(await addWater(wMl(num($('wo-n').value)))){$('wo-n').value='';$('wo-n').blur();$('wo').hidden=true;drawWater()}};
+function drawWG(){const f=(id,v)=>{if(document.activeElement!==$(id))$(id).value=v},U=ml=>+(me.unit==='us'?ml/OZ:ml).toFixed(1),sug=waterSug(),g=waterGoal(),mine=Math.abs(g-sug)<1,n=g/bottle();
+  $('wc-n').textContent=me.kg?'Uses your weight, activity and body goal from above. Your Log fills a cup toward it.':'Add your weight above for a number that fits you.';
+  f('wc-x',String(exOf()));f('wc-h',me.hot?'1':'');f('wg',U(g));f('wb',U(bottle()));$('wg-l').textContent=`My water goal, ${uw()}`;$('wb-l').textContent=`My bottle holds, ${uw()}`;
+  $('wr2').innerHTML=`<div class="mac" style="margin-bottom:0"><div class="k"><strong>${wT(sug)}</strong>of water a day</div></div><p class="fine">${waterParts().map(([ml,w])=>wT(ml)+' '+w).join(', ')}.</p><p>${mine?'<b>This is your water goal now.</b>':`<button type="button" class="go" data-ws>Use ${wT(sug)} as my goal</button>`}</p>`;
+  $('wb-n').textContent=`That's about ${+n.toFixed(1)} bottle${n.toFixed(1)==='1.0'?'':'s'} a day. This is an estimate, and you may need more or less. If a doctor limits your fluids, follow their number.`}
+$('wr2').onclick=e=>{if('ws'in e.target.dataset){me.water=0;saveMe();drawWG();drawLog();toast('Water goal set')}};
+$('wc-x').onchange=e=>{me.ex=+e.target.value;saveMe();drawWG();drawLog()};$('wc-h').onchange=e=>{me.hot=!!e.target.value;saveMe();drawWG();drawLog()};
+$('wb').onchange=()=>{const v=num($('wb').value),ml=wMl(v);if(v&&(ml<100||ml>4000)){toast(`Enter a bottle size from ${wT(100)} to ${wT(4000)}.`);$('wb').blur();drawWG();return}me.bottle=v?Math.round(ml*10)/10:0;saveMe();drawWG();drawLog()};
+/* ---------- streaks under your name ---------- */
+const FIRE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2c1 4-5 6-5 11 0 1 .4 2 1 2.600C8.500 13 11 12 11.500 9.500 14 11 15.500 13 15 16c1-.6 1.700-1.600 1.800-3C18.500 14.500 19 16 19 17c0 3-3 5-7 5s-7-2.500-7-7C5 9 11 8 13 2z"/></svg>',DROP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500C9 7 5.500 11 5.500 15a6.500 6.500 0 0 0 13 0c0-4-3.500-8-6.500-12.500z"/></svg>';
+const MEDALS=[[100,'100 day legend'],[60,'Two month streak'],[30,'One month streak'],[14,'Two week streak'],[7,'One week streak'],[3,'Three day streak']];
+function drawAcc(){if(logOff||!logReady){$('p-acc').innerHTML='';return}const a=streak(hit),w=streak(wet),top=Math.max(best(hit),best(wet)),m=MEDALS.find(x=>top>=x[0]);
+  $('p-acc').innerHTML=(a?`<span>${FIRE}${a} day${a>1?'s':''} on calories</span>`:'')+(w?`<span>${DROP}${w} day${w>1?'s':''} on water</span>`:'')+(m?`<span class="medal" style="padding-left:11px">Best: ${m[1]}</span>`:'')||'<small>Hit your calorie or water goal to start a streak.</small>'}
 $('wg').onchange=()=>{const v=num($('wg').value),ml=wMl(v);if(v&&(ml<500||ml>6000)){toast(`Pick a goal from ${wT(500)} to ${wT(6000)}.`);drawWG();return}me.water=v?Math.round(ml*10)/10:0;saveMe();drawWG();drawLog()};
-$('wg-s').onclick=()=>{me.water=0;saveMe();drawWG();drawLog()};
 
 /* ---------- reminders (iPhone app only) ---------- */
 const REM=[['Breakfast','Breakfast'],['Lunch','Lunch'],['Dinner','Dinner'],['day','End of day check']],EV=[[60,'Every hour'],[90,'Every hour and a half'],[120,'Every 2 hours'],[180,'Every 3 hours'],[240,'Every 4 hours']];
@@ -947,26 +981,35 @@ $('meals').onclick=e=>{const id=e.target.closest('[data-e]')?.dataset.e,x=id&&on
 $('byhand').onclick=()=>openEnt(cur(),null,{name:'',amount:'',meal:mealNow(),kcal:'',protein:'',carbs:'',fat:'',fiber:'',by:'you'});
 $('n-x').onclick=e=>{const x=+e.target.dataset.x;if(!x)return;for(const k of['kcal','protein','carbs','fat','fiber'])if($('n-'+k).value!=='')$('n-'+k).value=Math.round(num($('n-'+k).value)*x);const a=$('n-amount').value;$('n-amount').value=(a?a+', ':'')+e.target.textContent.toLowerCase()};
 /* ---------- TDEE (Mifflin-St Jeor) ---------- */
-let me={unit:/-(US|LR|MM)$/.test(navigator.language)?'us':'m',sex:'',age:0,cm:0,kg:0,act:1.375,aim:1,name:'',goalKg:0,water:0,done:false},meReady=false,meGot=false,meT,weights={},face='',wRange=92;
+let me={unit:/-(US|LR|MM)$/.test(navigator.language)?'us':'m',sex:'',age:0,cm:0,kg:0,act:1.375,aim:1,name:'',goalKg:0,water:0,plan:'',split:'bal',ex:null,hot:false,bottle:0,done:false},meReady=false,meGot=false,meT,weights={},face='',wRange=92;
 const r1=n=>n?+n.toFixed(1):'';
+// name, title, what it means, share of what you burn, protein per kg, whether the extra protein calls for more water
+const PLANS=[['cut','Lose fat','About 20% under what you burn, with high protein to hold on to muscle',.8,2,1],['slow','Lose fat slowly','About 10% under what you burn, easier to keep up',.9,1.8,1],['recomp','Body recomp','Lose fat and build muscle together. About 5% under, with the most protein. Needs strength training',.95,2.2,1],['keep','Stay the same','Match what you burn',1,1.6,0],['lean','Build muscle, stay lean','About 8% over what you burn, with strength training',1.08,1.8,1],['bulk','Bulk up','About 15% over what you burn, for the fastest muscle gain with some fat',1.15,1.8,1]];
+const planOf=p=>PLANS.find(x=>x[0]===p.plan)||PLANS.find(x=>x[0]===(p.aim<.85?'cut':p.aim<1?'slow':p.aim>1?'lean':'keep'));
 // the usual guideline: 14 g of fiber for every 1,000 calories
 const fibGoal=k=>Math.round(k*.014);
 function tdee(p){if(!p.sex||!p.age||!p.cm||!p.kg)return null;if(p.age<18)return{no:'This formula is for adults of 18 and over. If you\'re younger, a doctor or dietitian can give you numbers that allow for growing.'};if(p.age>100||p.cm<120||p.cm>230||p.kg<30||p.kg>300)return{no:'Check your height, weight and age. One of them looks off.'};
   const rest=10*p.kg+6.25*p.cm-5*p.age+(p.sex==='m'?5:-161),burn=rest*p.act,low=p.sex==='m'?1500:1200;
-  const thin=p.kg/(p.cm/100)**2<18.5&&p.aim<1,want=burn*(thin?1:p.aim),kcal=Math.round((p.aim<1?Math.max(want,Math.min(low,burn)):want)/10)*10;
-  const protein=Math.round(Math.min(1.6*p.kg,kcal*.35/4)),fat=Math.round(kcal*.3/9),carbs=Math.round((kcal-protein*4-fat*9)/4);
-  return{rest:Math.round(rest/10)*10,burn:Math.round(burn/10)*10,kcal,protein,fat,carbs,fiber:fibGoal(kcal),floor:!thin&&want<low&&p.aim<1,thin}}
-function drawTR(){const t=tdee(me);if(!t){$('tr').innerHTML='';return}if(t.no){$('tr').innerHTML=`<p>${esc(t.no)}</p>`;return}
-  $('tr').innerHTML=`<div class="mac"><div class="k"><strong>${fmt(t.burn)}</strong>calories burned a day (your TDEE), ${fmt(t.rest)} of them at rest</div></div><p style="margin:18px 0 0">${t.thin?'For your height you\'re already below the usual healthy weight range, so this goal keeps you steady instead of losing.':`Suggested goal: <b>${fmt(t.kcal)} calories</b>`+(t.floor?', which is the lowest this calculator will suggest without a professional\'s advice.':'.')}</p>
-<div class="mac" style="border-top:0;margin-top:0;padding-top:12px">${[['protein',t.protein],['carbs',t.carbs],['fat',t.fat],['fiber',t.fiber]].map(([n,g])=>`<div><strong>${g} g</strong>${n}</div>`).join('')}</div><p><button type="button" class="go" id="t-use">Use ${fmt(t.kcal)} as my daily goal</button></p><p class="fine">This is an estimate and real needs vary. If your weight isn't moving the way you want after two or three weeks, adjust by 100 to 200 calories. If you're pregnant, breastfeeding or have a health condition, ask your doctor instead.</p>`;
-  $('t-use').onclick=()=>{if(!gd){toast('Still loading. Try that again in a moment.');return}for(const[k]of MAC)$('g-'+k).value=t[k];$('goal').dispatchEvent(new Event('change'));toast('Daily goal set');$('goal').scrollIntoView({block:'start'})}}
+  const[,,,mult,per]=planOf(p),h2=(p.cm/100)**2,thin=p.kg/h2<18.5&&mult<1,want=burn*(thin?1:mult),kcal=Math.round((mult<1?Math.max(want,Math.min(low,burn)):want)/10)*10;
+  // protein follows body weight, up to the weight where extra kilos are mostly not muscle
+  const protein=Math.round(Math.min(per*Math.min(p.kg,27*h2),kcal*.4/4)),fat=Math.round(kcal*({low:.4,high:.22}[p.split]||.3)/9),carbs=Math.round((kcal-protein*4-fat*9)/4);
+  return{rest:Math.round(rest/10)*10,burn:Math.round(burn/10)*10,kcal,protein,fat,carbs,fiber:fibGoal(kcal),floor:!thin&&want<low&&mult<1,thin}}
+function drawTR(){const t=tdee(me);
+  $('tr').innerHTML=!t?'':t.no?`<p>${esc(t.no)}</p>`:`<div class="mac"><div class="k"><strong>${fmt(t.burn)}</strong>calories burned a day (your TDEE), ${fmt(t.rest)} of them at rest</div></div>`;
+  $('mc-p').innerHTML=PLANS.map(([k,a,b])=>`<button type="button" class="opt" data-plan="${k}" aria-pressed="${planOf(me)[0]===k}">${a}<small>${b}</small></button>`).join('');$('mc-s').value=me.split||'bal';
+  if(!t||t.no){$('mr').innerHTML=`<p class="fine">${t?.no?'These numbers are for adults, so check your age, height and weight above.':'Fill in the TDEE calculator above to see your numbers.'}</p>`;return}
+  const on=MAC.every(([k])=>num(goal[k])===t[k]);
+  $('mr').innerHTML=`${t.thin?"<p>For your height you're already below the usual healthy weight range, so this keeps you steady instead of losing.</p>":t.floor?"<p>This is the lowest this calculator will suggest without a professional's advice.</p>":''}<div class="mac"><div class="k"><strong>${fmt(t.kcal)}</strong>calories a day</div>${[['protein',t.protein],['carbs',t.carbs],['fat',t.fat],['fiber',t.fiber]].map(([n,g])=>`<div><strong>${g} g</strong>${n}</div>`).join('')}</div><p>${on?'<b>This is your daily goal now.</b>':'<button type="button" class="go" id="t-use">Use these as my daily goal</button>'}</p><p class="fine">This is an estimate and real needs vary. If your weight isn't moving the way you want after two or three weeks, adjust by 100 to 200 calories. If you're pregnant, breastfeeding or have a health condition, ask your doctor instead.</p>`;
+  if(!on)$('t-use').onclick=()=>{if(!gd){toast('Still loading. Try that again in a moment.');return}for(const[k]of MAC)$('g-'+k).value=t[k];$('goal').dispatchEvent(new Event('change'));toast('Daily goal set');drawTR()}}
+$('mc-p').onclick=e=>{const k=e.target.closest('[data-plan]')?.dataset.plan;if(!k)return;me.plan=k;saveMe();drawWG();$('mc-p').querySelector(`[data-plan=${k}]`).focus({preventScroll:true})};
+$('mc-s').onchange=e=>{me.split=e.target.value;saveMe()};
 function fillMe(){const us=me.unit==='us',f=(id,v)=>{if(document.activeElement!==$(id))$(id).value=v};
   for(const b of $('t-unit').children)b.setAttribute('aria-pressed',b.dataset.v===me.unit);$('t-us1').hidden=!us;$('t-m1').hidden=us;$('t-wl').textContent=us?'Weight, lb':'Weight, kg';
-  f('t-sex',me.sex);f('t-age',me.age||'');f('t-act',String(me.act));f('t-aim',String(me.aim));f('t-cm',r1(me.cm));f('t-w',r1(us?me.kg/.45359237:me.kg));
+  f('t-sex',me.sex);f('t-age',me.age||'');f('t-act',String(me.act));f('t-cm',r1(me.cm));f('t-w',r1(us?me.kg/.45359237:me.kg));
   let ft=Math.floor(me.cm/2.54/12),inch=+(me.cm/2.54-ft*12).toFixed(1);if(inch>=12){ft++;inch=0}f('t-ft',me.cm?ft:'');f('t-in',me.cm?inch:'');drawTR();drawMe()}
 const saveMe=()=>{drawTR();remind();clearTimeout(meT);if(uid&&meReady)meT=setTimeout(()=>{const t=meT;db.doc('data/users/'+uid+'/profile').set({...me}).catch(dbErr).finally(()=>{if(meT===t)meT=null})},800)};
 $('t-unit').onclick=e=>{const v=e.target.dataset.v;if(v){me.unit=v;fillMe();saveMe()}};
-$('tdee').oninput=e=>{const v=num(e.target.value);switch(e.target.id){case't-sex':me.sex=e.target.value;break;case't-age':me.age=v;break;case't-act':me.act=v;break;case't-aim':me.aim=v;break;case't-cm':me.cm=v;break;case't-w':me.kg=me.unit==='us'?v*.45359237:v;break;case't-ft':case't-in':me.cm=num($('t-ft').value)?(num($('t-ft').value)*12+num($('t-in').value))*2.54:0}saveMe();drawMe()};
+$('tdee').oninput=e=>{const v=num(e.target.value);switch(e.target.id){case't-sex':me.sex=e.target.value;break;case't-age':me.age=v;break;case't-act':me.act=v;break;case't-cm':me.cm=v;break;case't-w':me.kg=me.unit==='us'?v*.45359237:v;break;case't-ft':case't-in':me.cm=num($('t-ft').value)?(num($('t-ft').value)*12+num($('t-in').value))*2.54:0}saveMe();drawMe();drawWater()};
 $('t-w').onchange=()=>{if(okKg(me.kg))saveWeight(today(),me.kg)};
 $('sum').onclick=e=>{if(e.target.matches('[data-tdee]')){location.hash='profile';setTimeout(()=>$(goal.kcal?'goal':'tdee').scrollIntoView({block:'start'}),80)}};
 /* ---------- profile ---------- */
@@ -1012,8 +1055,8 @@ let splashOn=true,ob=null;
 const endSplash=()=>{if(!splashOn)return;splashOn=false;$('splash').remove();maybeSetup()};
 $('splash').onclick=endSplash;setTimeout(endSplash,matchMedia('(prefers-reduced-motion:reduce)').matches?0:2600);
 function maybeSetup(){if(splashOn||ob||me.done||!uid||!meReady||document.querySelector('dialog[open]'))return;openSetup()}
-const ACTS=[[1.2,'Mostly sitting','Little or no exercise'],[1.375,'Lightly active','Exercise 1 to 3 days a week'],[1.55,'Active','Exercise 3 to 5 days a week'],[1.725,'Very active','Hard exercise 6 to 7 days a week'],[1.9,'Extremely active','Very hard training or a physical job']],AIMS=[[.8,'Lose weight','About 20% under what you burn'],[.9,'Lose weight slowly','About 10% under what you burn'],[1,'Stay the same','Match what you burn'],[1.1,'Gain weight slowly','About 10% over what you burn']];
-function openSetup(){ob={s:0,d:{...me}};drawOb();$('ob').showModal()}
+const ACTS=[[1.2,'Mostly sitting','Little or no exercise'],[1.375,'Lightly active','Exercise 1 to 3 days a week'],[1.55,'Active','Exercise 3 to 5 days a week'],[1.725,'Very active','Hard exercise 6 to 7 days a week'],[1.9,'Extremely active','Very hard training or a physical job']];
+function openSetup(){ob={s:0,d:{...me,plan:planOf(me)[0]}};drawOb();$('ob').showModal()}
 const minor=()=>ob.d.age>0&&ob.d.age<18,obSteps=()=>minor()?[0,1,4]:[0,1,2,3,4];
 function drawOb(){
   const{s,d}=ob,us=d.unit==='us',st=obSteps(),i=st.indexOf(s);let ft=Math.floor(d.cm/30.48),inch=+(d.cm/2.54-ft*12).toFixed(1);if(inch>=12){ft++;inch=0}
@@ -1024,13 +1067,13 @@ function drawOb(){
 <div class="gs"><label class="f">Sex<select id="o-sex"><option value="">Choose</option><option value="f"${d.sex==='f'?' selected':''}>Female</option><option value="m"${d.sex==='m'?' selected':''}>Male</option></select></label><label class="f">Age<input type="number" inputmode="numeric" id="o-age" value="${d.age||''}"></label>
 ${us?`<label class="f">Height, ft and in<span class="two" style="gap:6px"><input type="number" inputmode="numeric" id="o-ft" aria-label="Height, feet" value="${d.cm?ft:''}"><input type="number" inputmode="decimal" step="any" id="o-in" aria-label="Height, inches" value="${d.cm?inch:''}"></span></label>`:`<label class="f">Height, cm<input type="number" inputmode="decimal" step="any" id="o-cm" value="${r1(d.cm)}"></label>`}<label class="f">Weight, ${us?'lb':'kg'}<input type="number" inputmode="decimal" step="any" id="o-w" value="${W(d.kg)}"></label></div>`;
   if(s===2)body=`<h2>How active are you?</h2><p>Think of a normal week. If you're between two, pick the lower one.</p>${opts('act',ACTS)}`;
-  if(s===3)body=`<h2>What's your goal?</h2><p>You can change this any time in Profile.</p>${opts('aim',AIMS)}<label class="f" style="margin-top:10px">Goal weight, ${us?'lb':'kg'} (optional)<input type="number" inputmode="decimal" step="any" id="o-g" value="${W(d.goalKg)}"></label>`;
+  if(s===3)body=`<h2>What's your goal?</h2><p>You can change this any time in Profile.</p>${opts('plan',PLANS)}<label class="f" style="margin-top:10px">Goal weight, ${us?'lb':'kg'} (optional)<input type="number" inputmode="decimal" step="any" id="o-g" value="${W(d.goalKg)}"></label>`;
   if(s===4)body=!t||t.no?`<h2>You're all set${d.name?', '+esc(d.name):''}</h2><p>${esc(t?.no||'Add your details in Profile whenever you like.')}</p>`:`<h2>Your daily goal${d.name?', '+esc(d.name):''}</h2><p>You burn roughly ${fmt(t.burn)} calories a day. ${t.thin?"You're already below the usual healthy weight range for your height, so this keeps you steady instead of losing.":t.floor?"This is the lowest the app will suggest without a professional's advice.":'Here is a starting point that fits your goal.'}</p><div class="mac"><div class="k"><strong>${fmt(t.kcal)}</strong>calories a day</div>${[['protein',t.protein],['carbs',t.carbs],['fat',t.fat],['fiber',t.fiber]].map(([n,g])=>`<div><strong>${g} g</strong>${n}</div>`).join('')}</div><p class="fine">This is an estimate and real needs vary. If you're pregnant, breastfeeding or have a health condition, ask your doctor instead.</p>${goal.kcal&&goal.kcal!==t.kcal?`<p style="margin:14px 0 0"><button type="button" class="link" id="o-keep" style="padding:0">Keep my current ${fmt(goal.kcal)} instead</button></p>`:''}`;
   $('obf').innerHTML=`<div class="obt"><i style="--w:${(i+1)/st.length*100}%" role="img" aria-label="Step ${i+1} of ${st.length}"></i><button type="button" class="link" id="o-skip">${s===4?'Close':'Skip for now'}</button></div><div class="obs">${body}<p class="err" id="o-err" role="alert"></p></div><div class="end">${i?'<button type="button" id="o-back" style="min-height:52px">Back</button>':''}<button class="go">${s===4?(t&&!t.no?'Use this goal':'Done'):'Next'}</button></div>`;
   $('ob').scrollTop=0;
   $('o-skip').onclick=()=>$('ob').close();if($('o-back'))$('o-back').onclick=()=>{readOb();ob.s=st[i-1];drawOb()};if($('o-keep'))$('o-keep').onclick=()=>finishOb(false);
   if($('o-pic'))$('o-pic').onchange=async e=>{await $('p-pic').onchange(e);if($('o-ph'))$('o-ph').innerHTML=$('p-ph').innerHTML};
-  $('obf').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{d[b.dataset.k]=+b.dataset.v;$('obf').querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  $('obf').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{d[b.dataset.k]=b.dataset.k==='plan'?b.dataset.v:+b.dataset.v;$('obf').querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
   $('obf').querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>{readOb();d.unit=b.dataset.unit;drawOb()})}
 function readOb(){const d=ob.d,us=d.unit==='us',v=id=>num($(id)?.value);
   if($('o-name'))d.name=$('o-name').value.trim().slice(0,40);
@@ -1046,7 +1089,7 @@ async function finishOb(useIt){const t=tdee(ob.d),set=useIt&&t&&!t.no;if(set&&!g
   if(set){for(const[k]of MAC)$('g-'+k).value=t[k];$('goal').dispatchEvent(new Event('change'))}
   $('ob').close();toast(set?`You're all set. ${fmt(t.kcal)} calories a day.`:"You're all set")}
 // closing at any point keeps what was entered so far
-$('ob').onclose=()=>{if(!ob||$('ob').open)return;if(ob.s!==4)readOb();const d=ob.d,kg=okKg(d.kg)?d.kg:0;ob=null;const was=weighs().at(-1)?.k;me={...me,name:d.name,unit:d.unit,sex:d.sex,age:d.age,cm:d.cm,act:d.act,aim:d.aim,goalKg:okKg(d.goalKg)?d.goalKg:0,done:true,kg:kg||me.kg};fillMe();saveMe();if(kg&&(!was||Math.abs(was-kg)>.05))saveWeight(today(),kg)};
+$('ob').onclose=()=>{if(!ob||$('ob').open)return;if(ob.s!==4)readOb();const d=ob.d,kg=okKg(d.kg)?d.kg:0;ob=null;const was=weighs().at(-1)?.k;me={...me,name:d.name,unit:d.unit,sex:d.sex,age:d.age,cm:d.cm,act:d.act,plan:d.plan||me.plan,goalKg:okKg(d.goalKg)?d.goalKg:0,done:true,kg:kg||me.kg};fillMe();saveMe();if(kg&&(!was||Math.abs(was-kg)>.05))saveWeight(today(),kg)};
 $('p-set').onclick=e=>{if(!e.target.matches('button'))return;if(!uid||!meReady){toast(logOff?'Sign in to Claude to set up your profile.':'Still connecting. Try again in a moment.');return}openSetup()};
 let rsT;addEventListener('resize',()=>{clearTimeout(rsT);rsT=setTimeout(()=>{if(view.h==='profile')drawMe()},120)});
 fillMe();
@@ -1184,10 +1227,10 @@ async function start(state){
   db.collection('picks').onSnapshot(s=>{picks=Object.fromEntries(s.docs.map(d=>[d.id,{servings:num(d.data().servings,1),at:d.data().at||0,day:DAYS.includes(d.data().day)?d.data().day:''}]));drawAll()},fail);
   db.collection('extras').onSnapshot(s=>{extras=s.docs.map(d=>({id:d.id,name:String(d.data().name||''),done:!!d.data().done,at:d.data().at||0})).sort((a,b)=>a.at-b.at);drawWeek()},fail);
   db.doc('list/ticks').onSnapshot(s=>{if(!s.metadata.fromCache)ticksReady=true;if(saving)return;ticks={...(s.data()?.t||{})};drawWeek()},fail);
-  const useGoal=()=>{goal={...(G.me||G.all)};if(goal.kcal&&goal.fiber==null)goal.fiber=fibGoal(goal.kcal);for(const[k]of MAC)if(document.activeElement!==$('g-'+k))$('g-'+k).value=goal[k]||'';drawWeek();drawLog();drawMe()},G={};
+  const useGoal=()=>{setTimeout(drawTR);goal={...(G.me||G.all)};if(goal.kcal&&goal.fiber==null)goal.fiber=fibGoal(goal.kcal);for(const[k]of MAC)if(document.activeElement!==$('g-'+k))$('g-'+k).value=goal[k]||'';drawWeek();drawLog();drawMe()},G={};
   db.doc('list/goal').onSnapshot(s=>{if(!s.metadata.fromCache&&!uid)gd=true;G.all=s.data();useGoal()},fail);
   uid=await use('user').then(u=>u?.id()).catch(()=>null);
-  if(uid){db.doc('data/users/'+uid+'/goal').onSnapshot(s=>{if(!s.metadata.fromCache)gd=true;G.me=s.data();useGoal()},fail);watchLog(addDays(today(),-400));if(window.native?.notify)db.doc('data/users/'+uid+'/reminders').onSnapshot(s=>{const x=s.data();if(x)rem={on:x.on||{},at:{...rem.at,...x.at},every:num(x.every,120)};remReady=true;drawRem();remind()},e=>console.error(e));db.doc('data/users/'+uid+'/profile').onSnapshot(s=>{if(!s.metadata.fromCache){meReady=true;setTimeout(maybeSetup)}const x=s.data();if(!x||s.metadata.hasPendingWrites||meT||meGot&&$('v-profile').contains(document.activeElement))return;meGot=true;me={name:String(x.name||'').slice(0,40),goalKg:num(x.goalKg),water:num(x.water),done:!!x.done,unit:x.unit==='us'?'us':'m',sex:['m','f'].includes(x.sex)?x.sex:'',age:num(x.age),cm:num(x.cm),kg:num(x.kg),act:num(x.act,1.375),aim:num(x.aim,1)};fillMe();drawLog()},e=>console.error(e));db.doc('data/users/'+uid+'/weights').onSnapshot(s=>{weights={...(s.data()?.w||{})};drawMe()},e=>console.error(e));db.doc('data/users/'+uid+'/photo').onSnapshot(s=>{const p=String(s.data()?.src||'');face=/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p)?p:'';drawMe()},e=>console.error(e));db.collection('data/users/'+uid+'/lists/foods').onSnapshot(s=>{foods=Object.fromEntries(s.docs.map(d=>[d.id,food(d.data(),d.id,d.data().how)]));if($('scan').open)drawMine()},e=>console.error(e));if(state?.scan&&!document.querySelector('dialog[open]')){openScan(false);cmsg('Tap Start camera to scan.')}}else{gd=true;logOff=true;drawLog();drawMe()}}
+  if(uid){db.doc('data/users/'+uid+'/goal').onSnapshot(s=>{if(!s.metadata.fromCache)gd=true;G.me=s.data();useGoal()},fail);watchLog(addDays(today(),-400));if(window.native?.notify)db.doc('data/users/'+uid+'/reminders').onSnapshot(s=>{const x=s.data();if(x)rem={on:x.on||{},at:{...rem.at,...x.at},every:num(x.every,120)};remReady=true;drawRem();remind()},e=>console.error(e));db.doc('data/users/'+uid+'/profile').onSnapshot(s=>{if(!s.metadata.fromCache){meReady=true;setTimeout(maybeSetup)}const x=s.data();if(!x||s.metadata.hasPendingWrites||meT||meGot&&$('v-profile').contains(document.activeElement))return;meGot=true;me={name:String(x.name||'').slice(0,40),goalKg:num(x.goalKg),water:num(x.water),plan:PLANS.some(p=>p[0]===x.plan)?x.plan:'',split:['low','high'].includes(x.split)?x.split:'bal',ex:x.ex==null?null:num(x.ex),hot:!!x.hot,bottle:num(x.bottle),done:!!x.done,unit:x.unit==='us'?'us':'m',sex:['m','f'].includes(x.sex)?x.sex:'',age:num(x.age),cm:num(x.cm),kg:num(x.kg),act:num(x.act,1.375),aim:num(x.aim,1)};fillMe();drawLog()},e=>console.error(e));db.doc('data/users/'+uid+'/weights').onSnapshot(s=>{weights={...(s.data()?.w||{})};drawMe()},e=>console.error(e));db.doc('data/users/'+uid+'/photo').onSnapshot(s=>{const p=String(s.data()?.src||'');face=/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p)?p:'';drawMe()},e=>console.error(e));db.collection('data/users/'+uid+'/lists/foods').onSnapshot(s=>{foods=Object.fromEntries(s.docs.map(d=>[d.id,food(d.data(),d.id,d.data().how)]));if($('scan').open)drawMine()},e=>console.error(e));if(state?.scan&&!document.querySelector('dialog[open]')){openScan(false);cmsg('Tap Start camera to scan.')}}else{gd=true;logOff=true;drawLog();drawMe()}}
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({jobs:jobs.filter(j=>j.key&&!j.err&&!j.hold).map(j=>j.key),F,cap:$('cap').value,notes,food:{day,meal:$('lm').value,text:[$('lt').value,...lq.map(j=>j.text)].filter(Boolean).join('\n')},ent:ent?{...ent,e:{...ent.e,...readEnt()}}:null,scan:$('scan').open,me,ob:ob?(ob.s!==4&&readOb(),ob):null,prod:pr?.food?{code:pr.code,day:pr.day,meal:pr.meal,food:pr.food,p:pr.p,n:pr.n}:null,asks:Object.fromEntries(Object.entries(asks).map(([k,a])=>[k,{q:a.q,a:a.busy?'':a.a,busy:false}])),edit:editing?{id:editing,r:readEdit()}:null}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
