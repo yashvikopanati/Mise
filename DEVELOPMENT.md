@@ -1,0 +1,43 @@
+# How Mise was built
+
+Built in December 2026 with Claude Code. The code was written before this repo existed, so the steps below are a written record and not separate commits.
+
+## Timeline
+
+1. **The idea.** ReciMe mixed with FDL: save recipes from food videos, search them by macros, build a grocery list, and track calories in the same place.
+2. **Web version.** Recipe library, macro sliders, filters for dish, cuisine and ingredient, weekly picks, groceries and an AI calorie log.
+3. **PDF books and several recipes at once.** One book or video can hold many recipes, so the app lists what it found and lets you choose. After an import of over a hundred recipes was cut off partway, imports were made resumable.
+4. **Look and name.** Named Mise, from *mise en place*: everything in its place. Black with white writing, the Figtree font, tabs at the bottom.
+5. **More features.** Barcode scanner with product-based portions, profile page, TDEE calculator, opening animation, step-by-step setup, meal categories, and recipes made from your own photo.
+6. **iPhone app, stage 1.** The same page inside a native app, with storage on the phone, a native barcode scanner and no AI.
+7. **iPhone app, stage 2.** AI added, using the owner's own Claude key. The app also tries to write down what is said in a video, using speech recognition on the phone.
+8. **New logo.** The pan and egg became an m that is also a fork.
+9. **Clean start.** The starter recipes were removed and the app was installed on a real iPhone.
+
+## How the iPhone app works
+
+`index.html` is the source for both versions. `tools/make_web.py` turns it into the copy inside the app. Every change it makes must match exactly one place, so it stops with an error if the page has changed underneath it.
+
+```bash
+cd "Mise iPhone app"
+python3 tools/make_web.py ../index.html
+```
+
+Edit `index.html` or `make_web.py`, never `Mise/Web/index.html`, which is generated.
+
+| File | Job |
+|---|---|
+| `Mise/MiseApp.swift` | Starts the app |
+| `Mise/WebScreen.swift` | Shows the page and passes messages between it and Swift |
+| `Mise/Web/native.js` | Stands in for the claude.ai features the page expects: data, pictures and AI |
+| `Mise/Store.swift` | Saves each item as a small file on the phone |
+| `Mise/BarcodeScanner.swift` | Camera scanning, and product lookup in Open Food Facts |
+| `Mise/Claude.swift` | Keeps the key in the Keychain and streams answers from the Claude API |
+| `Mise/Listener.swift` | Turns speech in a video into text on the phone |
+| `tools/logo.svg` | The logo |
+
+## What has been tested
+
+- In the simulator, with a stand-in for Claude: every kind of import, meal estimates, label photos, web lookup for barcodes, asking about a recipe, pausing and resuming, and error messages.
+- On a real iPhone: installing and opening the app.
+- Not confirmed: speech recognition, which does not run in the simulator.
