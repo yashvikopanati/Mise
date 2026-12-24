@@ -91,6 +91,11 @@ window.native={
   awake:on=>{post('awake',{on}).catch(()=>{})},
   // [[seconds, words], ...]; an empty list just means the pictures have to be enough
   listen:async f=>{try{const w=await sound(f);return w?JSON.parse(await post('listen',{data:await b64(w)})):[]}catch(e){console.error('No sound',e);return[]}},
+  // reads a recipe page the person pasted a link to: {title, about, data, text, photo}
+  async page(url){const p=JSON.parse(await post('page',{url}));let photo=null;if(p.photo){const b=atob(p.photo),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);photo=new Blob([u])}return{title:p.title||'',about:p.about||'',data:p.data||'',text:p.text||'',photo}},
+  // 'ok', or 'denied' when notifications are off for Mise
+  notify:list=>post('notify',{list}),
+  settings:()=>{post('settings').catch(()=>{})},
   scan:async()=>{const s=await post('scan');return s?JSON.parse(s):null},
   readBarcode:async f=>{const s=await post('readBarcode',{data:await b64(f)});return s?JSON.parse(s):null},
   async product(code){
@@ -101,5 +106,5 @@ window.native={
     let kcal=at('energy-kcal');if(kcal==null){const kj=at('energy');if(kj!=null)kcal=kj/4.184}
     if(kcal==null)return null;
     const pack=N(p.product_quantity),r=v=>v==null?0:+v.toFixed(1);
-    return{found:true,name:p.product_name||'Product',brand:(p.brands||'').split(',')[0].trim(),serving:serving||size+(ml?' ml':' g'),servingSize:size,base:ml?'ml':'g',servingsPerPack:pack>size?+(pack/size).toFixed(2):null,kcal:Math.round(kcal),protein:r(at('proteins')),carbs:r(at('carbohydrates')),fat:r(at('fat')),portions:[],sources:['https://world.openfoodfacts.org/product/'+code]}}};
+    return{found:true,name:p.product_name||'Product',brand:(p.brands||'').split(',')[0].trim(),serving:serving||size+(ml?' ml':' g'),servingSize:size,base:ml?'ml':'g',servingsPerPack:pack>size?+(pack/size).toFixed(2):null,kcal:Math.round(kcal),protein:r(at('proteins')),carbs:r(at('carbohydrates')),fat:r(at('fat')),fiber:at('fiber')==null?null:r(at('fiber')),portions:[],sources:['https://world.openfoodfacts.org/product/'+code]}}};
 })();

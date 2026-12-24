@@ -13,6 +13,7 @@ Built in December 2026 with Claude Code. The code was written before this repo e
 7. **iPhone app, stage 2.** AI added, using the owner's own Claude key. The app also tries to write down what is said in a video, using speech recognition on the phone.
 8. **New logo.** The pan and egg became an m that is also a fork.
 9. **Clean start.** The starter recipes were removed and the app was installed on a real iPhone.
+10. **Habits, links and fiber.** The log gained a week and month calendar, a streak for days within 10% of the calorie goal, and a water log. The iPhone app gained timed reminders and recipes from a pasted link. Fiber joined the macros, estimated from the ingredients when a recipe doesn't state it.
 
 ## How the iPhone app works
 
@@ -33,11 +34,14 @@ Edit `index.html` or `make_web.py`, never `Mise/Web/index.html`, which is genera
 | `Mise/Store.swift` | Saves each item as a small file on the phone |
 | `Mise/BarcodeScanner.swift` | Camera scanning, and product lookup in Open Food Facts |
 | `Mise/Claude.swift` | Keeps the key in the Keychain and streams answers from the Claude API |
+| `Mise/PageReader.swift` | Opens a recipe link in a private hidden page and takes out the recipe, text and photo |
+| `Mise/Reminders.swift` | Schedules reminders on the phone |
 | `Mise/Listener.swift` | Turns speech in a video into text on the phone |
 | `tools/logo.svg` | The logo |
 
 ## What has been tested
 
 - In the simulator, with a stand-in for Claude: every kind of import, meal estimates, label photos, web lookup for barcodes, asking about a recipe, pausing and resuming, and error messages.
+- In the simulator: calendar, streak, water, a reminder arriving on time and opening the log, a real recipe page, a YouTube description, a TikTok link that doesn't exist, and fiber on old and new recipes.
 - On a real iPhone: installing and opening the app.
-- Not confirmed: speech recognition, which does not run in the simulator.
+- Not confirmed: speech recognition, which does not run in the simulator, a working TikTok link, Instagram links, and fiber from a barcode.

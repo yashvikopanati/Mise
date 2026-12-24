@@ -31,6 +31,7 @@ struct WebScreen: UIViewRepresentable {
 
 final class Bridge: NSObject, WKURLSchemeHandler, WKScriptMessageHandlerWithReply, WKNavigationDelegate {
     private let scanner = BarcodeScanner()
+    private let reader = PageReader()
     let claude = Claude()
 
     // MARK: files inside the app
@@ -61,6 +62,10 @@ final class Bridge: NSObject, WKURLSchemeHandler, WKScriptMessageHandlerWithRepl
         if scheme == "mise" || scheme == "about" { return decisionHandler(.allow) }
         if scheme == "https", action.navigationType == .linkActivated { UIApplication.shared.open(url) }
         decisionHandler(.cancel)
+    }
+
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        Reminders.shared.openLog = { [weak webView] in webView?.evaluateJavaScript("document.querySelector('dialog[open]')||(location.hash='log')") }
     }
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { webView.reload() }
@@ -103,6 +108,17 @@ final class Bridge: NSObject, WKURLSchemeHandler, WKScriptMessageHandlerWithRepl
                     let d = (try? JSONSerialization.data(withJSONObject: lines)) ?? Data("[]".utf8)
                     replyHandler(String(decoding: d, as: UTF8.self), nil)
                 }
+            case "page":
+                reader.read(text("url")) { result in
+                    switch result {
+                    case .success(let json): replyHandler(json, nil)
+                    case .failure(let problem): replyHandler(nil, problem.localizedDescription)
+                    }
+                }
+            case "notify": Reminders.shared.set(a["list"] as? [[String: Any]] ?? []) { replyHandler($0, nil) }
+            case "settings":
+                if let url = URL(string: UIApplication.openNotificationSettingsURLString) { UIApplication.shared.open(url) }
+                replyHandler(true, nil)
             case "product": product(text("code"), replyHandler)
             default: replyHandler(nil, "Unknown request")
             }

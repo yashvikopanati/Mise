@@ -6,10 +6,12 @@ A recipe and macro app for iPhone. It turns cooking videos and recipe books into
 
 ## What it does
 
-- **Add recipes** from videos, screenshots, PDF recipe books or pasted captions, including several recipes from one video or book. Or take a picture of your own dish.
-- **Find them** by calories and macros, dish, cuisine, meal or ingredient.
+- **Add recipes** from videos, screenshots, PDF recipe books, pasted captions or a link (iPhone only), including several recipes from one video or book. Or take a picture of your own dish.
+- **Find them** by calories and macros, including fiber, dish, cuisine, meal or ingredient.
 - **Plan the week** and get one combined grocery list.
 - **Log food** by barcode, by describing it, or with a photo. Portions follow the product: slices, bars, cans.
+- **Keep a streak** with a calorie calendar and a water log.
+- **Get reminders** for meals and water (iPhone only).
 - **Profile** with weight tracking, goals and a TDEE calculator.
 
 Barcode lookup, writing your own recipes, planning, groceries and logging by hand work without AI. The rest uses Claude.
