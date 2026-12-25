@@ -140,7 +140,14 @@ ol.steps{padding-left:0;margin:0;list-style:none;counter-reset:s}
 #p-acc{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#p-acc span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:4px 11px 4px 8px;font-size:14px;font-weight:600}#p-acc svg{width:16px;height:16px;fill:currentColor}#p-acc .medal{background:var(--ink);border-color:var(--ink);color:var(--inv)}#p-acc small{font-size:14px;color:var(--soft)}
 #mc-p{margin-top:12px}#mr .mac{grid-template-columns:repeat(4,1fr)}#mr .k{grid-column:1/-1}
 #wo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}#wo[hidden]{display:none}
-.rm{display:flex;align-items:center;gap:12px;min-height:56px;border-top:1px solid var(--line)}.rm label:first-child{display:flex;align-items:center;gap:12px;flex:1;font-weight:500}.rm input[type=checkbox]{width:22px;height:22px;accent-color:var(--ink);flex:none}#rm-l{margin-top:14px}#rem input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;height:46px;padding-block:0}#rem .gs input{width:100%;max-width:100%}.rm input[type=time],.rm select{width:auto}#rem .rm input[type=time]{width:118px;flex:none}
+main[data-pt=me]>#rem,main[data-pt=rem]>:not(.who,#p-tabs,#rem){display:none!important}
+#p-tabs{display:grid;grid-template-columns:1fr 1fr;margin-top:26px;border-bottom:1px solid var(--line)}#p-tabs[hidden]{display:none}#p-tabs button{border:0;border-radius:0;background:none;min-height:48px;font-size:17px;font-weight:600;color:var(--soft);border-bottom:3px solid transparent}#p-tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+#rem h3{margin:34px 0 0}#rem h3+.fine{margin:4px 0 14px}#rem .rs{margin:4px 0 14px}
+.rm{display:flex;align-items:center;gap:12px;min-height:64px;border-top:1px solid var(--line)}.rm label{flex:1;font-weight:500;padding:12px 0}.rm label small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+#rem input[type=checkbox]{-webkit-appearance:none;appearance:none;position:relative;flex:none;width:52px;height:32px;margin:0;border-radius:99px;background:var(--pan);transition:background .2s}#rem input[type=checkbox]::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s,background .2s}#rem input[type=checkbox]:checked{background:var(--ink)}#rem input[type=checkbox]:checked::after{transform:translateX(20px);background:var(--inv)}
+#rem input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;height:46px;padding-block:0}#rem .gs{grid-template-columns:1fr 1fr;margin:0 0 14px}#rem .gs :is(input,select){width:100%;max-width:100%;height:46px}#rem .rm input[type=time]{width:118px;flex:none}
+#rd{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:14px}#rd button{padding:0;min-height:46px;font-size:14px;position:relative}#rd button:first-child{grid-column:1/-1}#rd button[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink)}#rd .hasown::after{content:"";position:absolute;bottom:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:currentColor}#rm-t{margin-top:10px}
+@media(prefers-reduced-motion:reduce){#rem input[type=checkbox],#rem input[type=checkbox]::after{transition:none}}
 #cook{width:min(820px,calc(100vw - 24px))}#cook p.s{font:500 clamp(28px,5vw,42px)/1.25 var(--show);min-height:5em;margin:20px 0}
 .ans{white-space:pre-wrap;background:var(--panel);border-radius:10px;padding:14px 16px;margin-top:12px}
 #ftog{display:none}
@@ -195,6 +202,7 @@ dialog h2{font-size:32px;margin-bottom:8px}
 #grid{grid-template-columns:1fr 1fr;gap:24px 12px}.card h3{font-size:16px}.row{grid-template-columns:1fr;gap:0}
 .mac,#ob .mac,#mr .mac{grid-template-columns:repeat(4,1fr);gap:16px 12px}.mac>div:not(.k) strong,.m3 strong{font-size:24px}.mac .k{grid-column:1/-1}.g,.gs{grid-template-columns:1fr 1fr}.ei{grid-template-columns:72px minmax(0,1fr) 44px;margin-bottom:14px}.ei>:nth-child(3){grid-row:1;grid-column:1/3}.ei>:nth-child(4){grid-row:1;grid-column:3}}
 @media(prefers-reduced-motion:no-preference){.card .pic img{transition:transform .4s}.card a:hover img{transform:scale(1.03)}}
+@media(max-width:700px){#c-meals{flex-wrap:wrap;gap:0 20px}#c-meals button{min-height:44px}}
 </style>
 </head>
 <body>
@@ -254,10 +262,11 @@ dialog h2{font-size:32px;margin-bottom:8px}
   <p style="margin:12px 0 0"><button class="link" id="byhand" style="padding:0">Enter numbers yourself</button></p>
   <p class="fine">Claude's numbers are estimates. Tap anything you logged to correct it.</p>
 </main></section>
-<section id="v-profile" hidden><main class="wrap narrow"><h2 class="vh">Profile</h2>
+<section id="v-profile" hidden><main class="wrap narrow" data-pt="me"><h2 class="vh">Profile</h2>
   <p id="p-off" hidden>Your profile needs you to be signed in to Claude, with permission to edit this app.</p>
   <div class="who"><label class="ava"><input type="file" id="p-pic" class="vh" accept="image/*" aria-label="Choose your profile photo"><span id="p-ph">Add photo</span></label>
     <div><label class="vh" for="p-name">Your name</label><input id="p-name" maxlength="40" autocomplete="off" placeholder="Your name"><p id="p-sub"></p><div id="p-acc"></div><button class="link" id="p-rm" style="padding:0" hidden>Remove photo</button></div></div>
+  <div id="p-tabs" role="group" aria-label="Profile sections" hidden><button type="button" data-pt="me" aria-pressed="true">My details</button><button type="button" data-pt="rem" aria-pressed="false">Notifications</button></div>
   <div style="margin-top:20px"><div class="chips" id="t-unit" role="group" aria-label="Units"><button type="button" data-v="us">lb, ft</button><button type="button" data-v="m">kg, cm</button></div><p id="p-set" style="margin:14px 0 0"><button class="link" style="padding:0">Set up step by step</button></p></div>
   <div class="sec" id="wsec"><h3>Weight</h3><strong id="wnow"></strong><p id="wsay"></p>
     <form class="wadd" id="wf"><label class="f"><span id="w-l">Weight</span><input type="number" inputmode="decimal" step="any" min="0" id="w-n"></label><label class="f">Date<input type="date" id="w-d"></label><button class="go">Save</button></form>
@@ -283,7 +292,7 @@ dialog h2{font-size:32px;margin-bottom:8px}
     <div id="wr2" aria-live="polite"></div>
     <div class="gs" style="grid-template-columns:1fr 1fr"><label class="f"><span id="wg-l">My water goal</span><input type="number" inputmode="decimal" step="any" min="0" id="wg"></label><label class="f"><span id="wb-l">My bottle holds</span><input type="number" inputmode="decimal" step="any" min="0" id="wb"></label></div>
     <p class="fine" id="wb-n"></p></div>
-  <div class="sec" id="rem" hidden><h3>Reminders</h3><p class="fine">Mise skips a reminder once you've logged that meal or reached your water goal.</p><div id="rm-l"></div><p class="fine" id="rm-m" role="status"></p></div>
+  <div id="rem"><div id="rm-l"></div><p class="fine" id="rm-m" role="status"></p><button type="button" id="rm-t">Send me a test notification</button></div>
   <p class="fine" style="margin-top:28px">Your photo, weight and details are saved to your own private space in this app.</p>
 </main></section>
 <section id="v-week" hidden><main class="wrap narrow"><h2 class="big">This week</h2><div id="picks"></div><div id="plan"></div></main></section>
@@ -330,11 +339,12 @@ dialog h2{font-size:32px;margin-bottom:8px}
 {
 const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TYPES=['Burgers','Pizza','Pasta','Salads','Tacos & wraps','Sandwiches','Bowls','Rice','Noodles','Curry','Soups & stews','Meat & chicken','Seafood','Vegetables','Breakfast','Snacks & sides','Desserts','Baking','Drinks','Sauces & dips'];
-const CATS=['Breakfast','Lunch','Dinner','Desserts','Snacks'];
+const CATS=['Breakfast','Lunch','Dinner','Snacks','Desserts','Drinks'];
 // for recipes saved before meals existed, or where Claude left them out
 const guessMeals=(types,title)=>{const t=x=>types.includes(x),w=r=>r.test(title);
   if(t('Breakfast')||w(/\b(breakfast|pancakes?|waffles?|oatmeal|overnight oats|granola|omelet(te)?s?|french toast|scrambled eggs?|frittata|shakshuka)\b/i))return['Breakfast'];
   if(t('Desserts')||w(/\b(cheesecake|brownies?|cookies?|ice cream|cupcakes?|tiramisu|dessert)\b/i))return['Desserts'];
+  if(types.length&&types.every(x=>x==='Drinks')||w(/\b(smoothies?|milkshakes?|lattes?|lemonade|cocktails?|mocktails?|iced (tea|coffee)|matcha)\b/i))return['Drinks'];
   if(types.length&&types.every(x=>['Snacks & sides','Drinks','Sauces & dips','Baking'].includes(x)))return['Snacks'];
   return['Salads','Sandwiches','Bowls','Tacos & wraps','Soups & stews'].some(t)?['Lunch','Dinner']:['Dinner']};
 const ASIAN=['Chinese','Japanese','Korean','Thai','Vietnamese','Filipino','Indonesian','Malaysian'];
@@ -431,7 +441,7 @@ Reply with only this JSON object:
 "title": "short dish name",
 "summary": "one sentence on the dish",
 "types": [1 to 3 of ${JSON.stringify(TYPES)}],
-"meals": [1 or 2 of ${JSON.stringify(CATS)}, when people would usually eat it],
+"meals": [1 or 2 of ${JSON.stringify(CATS)}, when people would usually eat it. Anything you drink is "Drinks"],
 "cuisines": [1 or 2 of ${JSON.stringify(CUIS)}],
 "servings": number, "minutes": total minutes as a number,
 "kcal": number, "protein": grams, "carbs": grams, "fat": grams, "fiber": grams, "macrosFrom": "stated" or "estimated", "fiberFrom": "stated" or "estimated",
@@ -904,29 +914,64 @@ function drawAcc(){if(logOff||!logReady){$('p-acc').innerHTML='';return}const a=
   $('p-acc').innerHTML=(a?`<span>${FIRE}${a} day${a>1?'s':''} on calories</span>`:'')+(w?`<span>${DROP}${w} day${w>1?'s':''} on water</span>`:'')+(m?`<span class="medal" style="padding-left:11px">Best: ${m[1]}</span>`:'')||'<small>Hit your calorie or water goal to start a streak.</small>'}
 $('wg').onchange=()=>{const v=num($('wg').value),ml=wMl(v);if(v&&(ml<500||ml>6000)){toast(`Pick a goal from ${wT(500)} to ${wT(6000)}.`);drawWG();return}me.water=v?Math.round(ml*10)/10:0;saveMe();drawWG();drawLog()};
 
-/* ---------- reminders (iPhone app only) ---------- */
-const REM=[['Breakfast','Breakfast'],['Lunch','Lunch'],['Dinner','Dinner'],['day','End of day check']],EV=[[60,'Every hour'],[90,'Every hour and a half'],[120,'Every 2 hours'],[180,'Every 3 hours'],[240,'Every 4 hours']];
-let rem={on:{},at:{Breakfast:'09:00',Lunch:'13:00',Dinner:'19:30',day:'20:30',from:'09:00',to:'21:00'},every:120},remReady=false,remT,remSay='';
-const mins=s=>{const[a,b]=String(s).split(':').map(Number);return a*60+b};
+/* ---------- notifications (iPhone app only) ---------- */
+const EV=[[30,'Every 30 minutes'],[45,'Every 45 minutes'],[60,'Every hour'],[90,'Every hour and a half'],[120,'Every 2 hours'],[180,'Every 3 hours'],[240,'Every 4 hours']],WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+// on and at hold the usual times. days holds only what differs, by weekday: {1:{Breakfast:{on:true,t:'10:00'}}}
+const REM0={Breakfast:'09:00',Lunch:'13:00',Snacks:'16:00',Dinner:'19:30',day:'20:30',from:'09:00',to:'21:00',prep:'11:00'},RMEALS=['Breakfast','Lunch','Snacks','Dinner'];
+let rem={on:{},at:{...REM0},days:{},every:120,prepDay:0},remReady=false,remT,remSay='',rd='';
+const mins=s=>{const[a,b]=String(s).split(':').map(Number);return a*60+b},dow=d=>new Date(d+'T12:00').getDay();
+const remAt=(k,w)=>{const o=w===''?{}:rem.days[w]?.[k]||{};return{on:o.on??!!rem.on[k],t:o.t||rem.at[k]}};
+const SAY={Breakfast:[['Good morning','What was for breakfast? A few words is enough.'],['Rise and dine','Log your breakfast while you still remember it.'],['Breakfast check','Start the day strong and log your first meal.']],
+  Lunch:[['Lunch o\'clock','What did you have? Snap it or type it.'],['Midday bite','Log your lunch and see what is left for today.'],['Lunch check','Ten seconds to log it, then back to your day.']],
+  Snacks:[['Snack time','Little bites count too. Log yours.'],['Caught you snacking?','Add it to your log. No judgment.'],['Snack check','Sweet or salty? Tell Mise.']],
+  Dinner:[['Dinner time','What is on your plate tonight?'],['Dinner is served','Log it and see how today adds up.'],['Dinner check','Last big meal of the day. Add it to your log.']],
+  water:[['Sip sip','Take a sip of water.'],['Water break','A few big gulps, right now.'],['Hydration check','Where is your bottle? Have a drink.'],['Your cup is waiting','Fill it up a little.'],['Drink up','Future you says thanks.']]};
 function remPlan(){
-  const out=[],t=today(),now=new Date(),nm=now.getHours()*60+now.getMinutes(),g=waterGoal(),a=rem.at,put=(d,m,title,body)=>{if(d>t||m>nm){const[y,mo,da]=d.split('-').map(Number);out.push({y,mo,d:da,h:Math.floor(m/60),mi:m%60,title,body})}};
-  const ws=[];if(rem.on.water)for(let m=mins(a.from);m<=mins(a.to);m+=rem.every)ws.push(m);
-  // iPhones keep 64 waiting reminders at most, so whole days are filled in until there is no more room
-  for(let i=0;i<14;i++){const d=addDays(t,i),n=out.length,has=i?[]:on(d);
-    for(const m of['Breakfast','Lunch','Dinner'])if(rem.on[m]&&!has.some(e=>e.meal===m))put(d,mins(a[m]),`Time to log ${m.toLowerCase()}`,'A few words or a photo is enough.');
-    if(!(i===0&&wet(d)))ws.forEach((m,j)=>put(d,m,'Water break',`Aim for about ${wT(g*(j+1)/ws.length)} by now. Your goal today is ${wT(g)}.`));
-    if(rem.on.day&&!(i===0&&hit(d)))put(d,mins(a.day),'How did today go?',"Finish today's log and check your streak.");
-    if(out.length>60){out.length=n||60;break}}
+  const out=[],t=today(),now=new Date(),nm=now.getHours()*60+now.getMinutes(),g=waterGoal(),w=rem.on.water,MAX=60;
+  const put=(d,m,go,title,body)=>{if(out.length<MAX&&(d>t||m>nm)){const[y,mo,da]=d.split('-').map(Number);out.push({y,mo,d:da,h:Math.floor(m/60),mi:m%60,title,body,go});return true}};
+  // iPhones keep 64 waiting notifications at most. Meals and prep day get a week, then water fills what is left
+  for(let i=0;i<(w?7:14);i++){const d=addDays(t,i),wd=dow(d),has=i?[]:on(d),n=+d.slice(8);
+    if(rem.on.prep&&wd===rem.prepDay)put(d,mins(rem.at.prep),'prep','Meal prep day','Pick your recipes for the week and your grocery list writes itself.');
+    for(const k of RMEALS){const r=remAt(k,wd);if(r.on&&!has.some(e=>e.meal===k))put(d,mins(r.t),'log',...SAY[k][n%3])}
+    if(rem.on.day&&!(i===0&&hit(d)))put(d,mins(rem.at.day),'log','How did today go?',"Finish today's log and keep your streak going.")}
+  if(w){const ws=[];for(let m=mins(rem.at.from);m<=mins(rem.at.to);m+=rem.every)ws.push(m);
+    for(let i=0;i<14&&out.length<MAX;i++){const d=addDays(t,i);if(i===0&&wet(d))continue;
+      ws.forEach((m,j)=>{const[a,b]=SAY.water[(j+i)%SAY.water.length];put(d,m,'water',a,`${b} Aim for about ${wT(g*(j+1)/ws.length)} by now.`)})}
+    if(out.length===MAX&&out[MAX-1].go==='water')out[MAX-1].body='Open Mise to keep your water reminders coming.'}
   return out}
+const saveRem=async was=>{if(uid)try{await db.doc('data/users/'+uid+'/reminders').set(rem)}catch(x){rem=JSON.parse(was);drawRem();dbErr(x)}};
+function pTab(v){$('v-profile').firstElementChild.dataset.pt=v;for(const b of $('p-tabs').children)b.setAttribute('aria-pressed',b.dataset.pt===v);if(v==='rem'){rd='';drawRem()}}
+$('p-tabs').onclick=e=>{const v=e.target.dataset.pt;if(v)pTab(v)};
+// tapping a notification lands where it was asking you to go
+window.fromNotice=(go,n=0)=>{if(document.querySelector('dialog[open]'))return;if(go==='prep'){location.hash='recipes';if(recipes.length)toast('Pick your recipes for the week');else if(n<8)setTimeout(()=>window.fromNotice(go,n+1),400);return}
+  if(!logReady&&n<20){location.hash='log';setTimeout(()=>window.fromNotice(go,n+1),250);return}day=null;location.hash='log';drawLog();if(go==='water')setTimeout(()=>$('water').scrollIntoView({block:'center'}),150)};
 function remind(ask){if(!window.native?.notify||!remReady||!logReady||!meReady)return;clearTimeout(remT);
-  remT=setTimeout(async()=>{const s=await native.notify(remPlan(),!!ask).catch(e=>{console.error(e);return'error'}),any=REM.some(([k])=>rem.on[k])||rem.on.water;
-    remSay=!any?'':s==='ok'?'':s==='error'?"Your reminders couldn't be set. Close Mise and open it again.":'denied';drawRem()},ask?0:700)}
-function drawRem(){if(!window.native?.notify)return;$('rem').hidden=false;if($('rem').contains(document.activeElement)&&document.activeElement.type==='time')return;const a=rem.at,o=rem.on;
-  $('rm-l').innerHTML=REM.map(([k,n])=>`<div class="rm"><label><input type="checkbox" data-ro="${k}" ${o[k]?'checked':''}>${n}</label><input type="time" data-ra="${k}" value="${a[k]}" aria-label="${n} time" ${o[k]?'':'hidden'}></div>`).join('')+`<div class="rm"><label><input type="checkbox" data-ro="water" ${o.water?'checked':''}>Water</label><select data-rv aria-label="How often" ${o.water?'':'hidden'}>${EV.map(([v,n])=>`<option value="${v}" ${v===rem.every?'selected':''}>${n}</option>`).join('')}</select></div>${o.water?`<div class="gs" style="grid-template-columns:1fr 1fr;margin:0 0 14px"><label class="f">From<input type="time" data-ra="from" value="${a.from}"></label><label class="f">Until<input type="time" data-ra="to" value="${a.to}"></label></div>`:''}`;
-  $('rm-m').innerHTML=remSay==='denied'?'Notifications are off for Mise, so reminders can\'t show. <button type="button" class="link" style="padding:0" onclick="native.settings()">Open iPhone Settings</button>':remSay||(Object.values(o).some(Boolean)?'Open Mise every couple of days to keep reminders coming.':'')}
-$('rem').onchange=async e=>{const{ro,ra}=e.target.dataset,v=e.target.value,was=JSON.stringify(rem);
-  if(ro)rem.on={...rem.on,[ro]:e.target.checked};else if(ra){if(!/^\d\d:\d\d$/.test(v))return;const at={...rem.at,[ra]:v};if(mins(at.to)<=mins(at.from)){toast('The end time needs to be after the start time.');e.target.value=rem.at[ra];return}rem.at=at}else rem.every=+v;
-  if(ro)drawRem();remind(!!ro&&e.target.checked);if(uid)try{await db.doc('data/users/'+uid+'/reminders').set(rem)}catch(x){rem=JSON.parse(was);drawRem();dbErr(x)}};
+  remT=setTimeout(async()=>{const s=await native.notify(ask==='test'?[...remPlan(),{in:4,go:'water',title:'Sip sip',body:'This is how Mise will nudge you.'}]:remPlan()).catch(e=>{console.error(e);return'error'}),any=ask==='test'||anyRem();
+    remSay=!any?'':s==='ok'?'':s==='error'?"Your reminders couldn't be set. Close Mise and open it again.":'denied';if(ask==='test'&&s==='ok')toast('Coming in a few seconds');drawRem()},ask?0:700)}
+const anyRem=()=>Object.values(rem.on).some(Boolean)||Object.values(rem.days).some(d=>Object.values(d).some(x=>x.on));
+function drawRem(){if(!window.native?.notify)return;$('p-tabs').hidden=false;const ae=document.activeElement,inn=$('rem').contains(ae);if(inn&&ae.type==='time')return;
+  const a=rem.at,o=rem.on,sel=(k,v,xs)=>`<select data-${k}>${xs.map(([x,n])=>`<option value="${x}" ${x===v?'selected':''}>${n}</option>`).join('')}</select>`,own=rd!==''&&rem.days[rd],per=Math.floor((mins(a.to)-mins(a.from))/rem.every)+1,foc=inn&&ae.id;
+  const row=(k,n,sub,on,t)=>`<div class="rm"><label for="ro-${k}">${n}${sub?`<small>${sub}</small>`:''}</label>${t?`<input type="time" data-ra="${k}" value="${t}" aria-label="${n} time" ${on?'':'hidden'}>`:''}<input type="checkbox" role="switch" id="ro-${k}" data-ro="${k}" ${on?'checked':''}></div>`;
+  $('rm-l').innerHTML=`<h3>Meals</h3><p class="fine">Set when you eat and Mise reminds you to log it. If you already have, it stays quiet.</p>
+    <div id="rd" role="group" aria-label="Which days"><button type="button" id="rd-" data-rd="" aria-pressed="${rd===''}">Usual times</button>${WD.map((d,i)=>`<button type="button" id="rd-${i}" data-rd="${i}" aria-pressed="${rd===i}" aria-label="${d}${rem.days[i]?', has its own times':''}" class="${rem.days[i]?'hasown':''}">${d.slice(0,3)}</button>`).join('')}</div>
+    <p class="fine rs">${rd===''?'These apply every day. Tap a day to give it different times.':own?`Only for ${WD[rd]}s. <button type="button" class="link" style="padding:0" data-rx>Use my usual times</button>`:`Changes here are only for ${WD[rd]}s.`}</p>
+    ${RMEALS.map(k=>{const r=remAt(k,rd);return row(k,k,'',r.on,r.t)}).join('')}
+    <h3>Water</h3><p class="fine">Little nudges to keep sipping. They stop for the day once you reach your water goal.</p>
+    ${row('water','Remind me to drink',o.water?`${per} a day`:'',o.water)}${o.water?`<label class="f" style="margin-bottom:10px">How often${sel('rv',rem.every,EV)}</label><div class="gs"><label class="f">From<input type="time" data-ra="from" value="${a.from}"></label><label class="f">Until<input type="time" data-ra="to" value="${a.to}"></label></div>`:''}
+    <h3>Meal prep day</h3><p class="fine">A weekly reminder to pick your recipes. Tapping it takes you straight to them.</p>
+    ${row('prep','Remind me to plan','',o.prep)}${o.prep?`<div class="gs"><label class="f">Day${sel('rp',rem.prepDay,WD.map((d,i)=>[i,d]))}</label><label class="f">Time<input type="time" data-ra="prep" value="${a.prep}"></label></div>`:''}
+    <h3>End of day</h3><p class="fine">A last check so your streak doesn't slip.</p>${row('day','How did today go?','',o.day,a.day)}`;
+  if(foc)$(foc)?.focus({preventScroll:true});
+  $('rm-m').innerHTML=remSay==='denied'?'Notifications are off for Mise, so nothing can show. <button type="button" class="link" style="padding:0" onclick="native.settings()">Open iPhone Settings</button>':remSay||(anyRem()?(o.water?`An iPhone only holds so many reminders at once. Open Mise ${per>9?'every day':'every few days'} to keep the water ones coming.`:'Open Mise at least once a week to keep these coming.'):'')}
+$('rem').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='rm-t'){remind('test');return}
+  if('rd'in b.dataset){rd=b.dataset.rd===''?'':+b.dataset.rd;drawRem()}else if('rx'in b.dataset){const was=JSON.stringify(rem);rem.days={...rem.days};delete rem.days[rd];drawRem();remind();saveRem(was)}};
+$('rem').onchange=e=>{const{ro,ra}=e.target.dataset,v=e.target.value,was=JSON.stringify(rem),k=ro||ra;
+  if(ra&&!/^\d\d:\d\d$/.test(v))return;
+  if(rd!==''&&RMEALS.includes(k))rem.days={...rem.days,[rd]:{...rem.days[rd],[k]:{...rem.days[rd]?.[k],...(ro?{on:e.target.checked}:{t:v})}}};
+  else if(ro)rem.on={...rem.on,[ro]:e.target.checked};
+  else if(ra){const at={...rem.at,[ra]:v};if(mins(at.to)<=mins(at.from)){toast('The end time needs to be after the start time.');e.target.value=rem.at[ra];return}rem.at=at}
+  else if('rp'in e.target.dataset)rem.prepDay=+v;else rem.every=+v;
+  drawRem();remind(!!ro&&e.target.checked);saveRem(was)};
 $('rem').addEventListener('focusout',()=>setTimeout(drawRem));
 
 const goDay=d=>{const t=today();day=d>=t?null:d;calAt=null;drawLog();older(addDays(cur(),-7))};
@@ -1190,7 +1235,7 @@ $('enf').onsubmit=async e=>{e.preventDefault();const{d,id}=ent,n=readEnt();try{i
 
 /* ---------- routing and data ---------- */
 function route(){const h=location.hash.slice(1),d=h.startsWith('r-');const was=view.h;view={h,id:d?h.slice(2):null};const at=d?'detail':['log','week','groceries','profile'].includes(h)?h:'recipes';for(const v of['recipes','detail','log','week','groceries','profile'])$('v-'+v).hidden=v!==at;$('add').hidden=!['recipes','detail'].includes(at);
-  for(const v of['recipes','log','week','groceries','profile'])v===at||d&&v==='recipes'?$('nav-'+v).setAttribute('aria-current','page'):$('nav-'+v).removeAttribute('aria-current');if(at==='log')drawLog();if(at==='profile')drawMe();
+  for(const v of['recipes','log','week','groceries','profile'])v===at||d&&v==='recipes'?$('nav-'+v).setAttribute('aria-current','page'):$('nav-'+v).removeAttribute('aria-current');if(at==='log')drawLog();if(at==='profile'){drawMe();if(was!==h)pTab('me')}
   if(d)drawDetail();if(was!==h&&was!=null)scrollTo(0,$('v-recipes').hidden?0:libY)}
 let libY=0;addEventListener('scroll',()=>{if(!$('v-recipes').hidden)libY=scrollY},{passive:true});
 addEventListener('hashchange',route);
@@ -1218,7 +1263,7 @@ async function start(state){
   const useGoal=()=>{setTimeout(drawTR);goal={...(G.me||G.all)};if(goal.kcal&&goal.fiber==null)goal.fiber=fibGoal(goal.kcal);for(const[k]of MAC)if(document.activeElement!==$('g-'+k))$('g-'+k).value=goal[k]||'';drawWeek();drawLog();drawMe()},G={};
   db.doc('list/goal').onSnapshot(s=>{if(!s.metadata.fromCache&&!uid)gd=true;G.all=s.data();useGoal()},fail);
   uid=await use('user').then(u=>u?.id()).catch(()=>null);
-  if(uid){db.doc('data/users/'+uid+'/goal').onSnapshot(s=>{if(!s.metadata.fromCache)gd=true;G.me=s.data();useGoal()},fail);watchLog(addDays(today(),-400));if(window.native?.notify)db.doc('data/users/'+uid+'/reminders').onSnapshot(s=>{const x=s.data();if(x)rem={on:x.on||{},at:{...rem.at,...x.at},every:num(x.every,120)};remReady=true;drawRem();remind()},e=>console.error(e));db.doc('data/users/'+uid+'/profile').onSnapshot(s=>{if(!s.metadata.fromCache){meReady=true;setTimeout(maybeSetup)}const x=s.data();if(!x||s.metadata.hasPendingWrites||meT||meGot&&$('v-profile').contains(document.activeElement))return;meGot=true;me={name:String(x.name||'').slice(0,40),goalKg:num(x.goalKg),water:num(x.water),plan:PLANS.some(p=>p[0]===x.plan)?x.plan:'',split:['low','high'].includes(x.split)?x.split:'bal',ex:x.ex==null?null:num(x.ex),hot:!!x.hot,bottle:num(x.bottle),done:!!x.done,unit:x.unit==='us'?'us':'m',sex:['m','f'].includes(x.sex)?x.sex:'',age:num(x.age),cm:num(x.cm),kg:num(x.kg),act:num(x.act,1.375),aim:num(x.aim,1)};fillMe();drawLog()},e=>console.error(e));db.doc('data/users/'+uid+'/weights').onSnapshot(s=>{weights={...(s.data()?.w||{})};drawMe()},e=>console.error(e));db.doc('data/users/'+uid+'/photo').onSnapshot(s=>{const p=String(s.data()?.src||'');face=/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p)?p:'';drawMe()},e=>console.error(e));db.collection('data/users/'+uid+'/lists/foods').onSnapshot(s=>{foods=Object.fromEntries(s.docs.map(d=>[d.id,food(d.data(),d.id,d.data().how)]));if($('scan').open)drawMine()},e=>console.error(e));if(state?.scan&&!document.querySelector('dialog[open]')){openScan(false);cmsg('Tap Start camera to scan.')}}else{gd=true;logOff=true;drawLog();drawMe()}}
+  if(uid){db.doc('data/users/'+uid+'/goal').onSnapshot(s=>{if(!s.metadata.fromCache)gd=true;G.me=s.data();useGoal()},fail);watchLog(addDays(today(),-400));if(window.native?.notify)db.doc('data/users/'+uid+'/reminders').onSnapshot(s=>{const x=s.data();if(x)rem={on:x.on||{},at:{...REM0,...x.at},days:x.days||{},every:Math.max(30,num(x.every,120)),prepDay:num(x.prepDay)%7};remReady=true;drawRem();remind()},e=>console.error(e));db.doc('data/users/'+uid+'/profile').onSnapshot(s=>{if(!s.metadata.fromCache){meReady=true;setTimeout(maybeSetup)}const x=s.data();if(!x||s.metadata.hasPendingWrites||meT||meGot&&$('v-profile').contains(document.activeElement))return;meGot=true;me={name:String(x.name||'').slice(0,40),goalKg:num(x.goalKg),water:num(x.water),plan:PLANS.some(p=>p[0]===x.plan)?x.plan:'',split:['low','high'].includes(x.split)?x.split:'bal',ex:x.ex==null?null:num(x.ex),hot:!!x.hot,bottle:num(x.bottle),done:!!x.done,unit:x.unit==='us'?'us':'m',sex:['m','f'].includes(x.sex)?x.sex:'',age:num(x.age),cm:num(x.cm),kg:num(x.kg),act:num(x.act,1.375),aim:num(x.aim,1)};fillMe();drawLog()},e=>console.error(e));db.doc('data/users/'+uid+'/weights').onSnapshot(s=>{weights={...(s.data()?.w||{})};drawMe()},e=>console.error(e));db.doc('data/users/'+uid+'/photo').onSnapshot(s=>{const p=String(s.data()?.src||'');face=/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p)?p:'';drawMe()},e=>console.error(e));db.collection('data/users/'+uid+'/lists/foods').onSnapshot(s=>{foods=Object.fromEntries(s.docs.map(d=>[d.id,food(d.data(),d.id,d.data().how)]));if($('scan').open)drawMine()},e=>console.error(e));if(state?.scan&&!document.querySelector('dialog[open]')){openScan(false);cmsg('Tap Start camera to scan.')}}else{gd=true;logOff=true;drawLog();drawMe()}}
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({jobs:jobs.filter(j=>j.key&&!j.err&&!j.hold).map(j=>j.key),F,cap:$('cap').value,notes,food:{day,meal:$('lm').value,text:[$('lt').value,...lq.map(j=>j.text)].filter(Boolean).join('\n')},ent:ent?{...ent,e:{...ent.e,...readEnt()}}:null,scan:$('scan').open,me,ob:ob?(ob.s!==4&&readOb(),ob):null,prod:pr?.food?{code:pr.code,day:pr.day,meal:pr.meal,food:pr.food,p:pr.p,n:pr.n}:null,asks:Object.fromEntries(Object.entries(asks).map(([k,a])=>[k,{q:a.q,a:a.busy?'':a.a,busy:false}])),edit:editing?{id:editing,r:readEdit()}:null}));
 hot?.ready?hot.ready(start):start(hot?.data??{});

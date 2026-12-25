@@ -5,9 +5,9 @@ final class Reminders: NSObject, UNUserNotificationCenterDelegate {
     static let shared = Reminders()
     private let center = UNUserNotificationCenter.current()
     private var latest = 0
-    private var tapped = false
+    private var tapped: String?
     /// Set once the screens are ready. A tap that opened the app waits for this.
-    var openLog: (() -> Void)? { didSet { if tapped { tapped = false; openLog?() } } }
+    var open: ((String) -> Void)? { didSet { if let go = tapped { tapped = nil; open?(go) } } }
 
     /// Replaces every waiting reminder. Asks for permission the first time there is something to set.
     func set(_ list: [[String: Any]], _ reply: @escaping (String) -> Void) {
@@ -25,8 +25,14 @@ final class Reminders: NSObject, UNUserNotificationCenterDelegate {
                     content.title = item["title"] as? String ?? "Mise"
                     content.body = item["body"] as? String ?? ""
                     content.sound = .default
+                    let go = item["go"] as? String ?? "log"
+                    content.userInfo = ["go": go]
+                    content.threadIdentifier = go
                     let when = DateComponents(year: n("y"), month: n("mo"), day: n("d"), hour: n("h"), minute: n("mi"))
-                    let trigger = UNCalendarNotificationTrigger(dateMatching: when, repeats: false)
+                    // "in" is a number of seconds from now, for the test notification
+                    let trigger: UNNotificationTrigger = n("in") > 0
+                        ? UNTimeIntervalNotificationTrigger(timeInterval: Double(n("in")), repeats: false)
+                        : UNCalendarNotificationTrigger(dateMatching: when, repeats: false)
                     self.center.add(UNNotificationRequest(identifier: "mise-\(i)", content: content, trigger: trigger))
                 }
                 reply("ok")
@@ -41,8 +47,9 @@ final class Reminders: NSObject, UNUserNotificationCenterDelegate {
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
                                 withCompletionHandler done: @escaping () -> Void) {
+        let go = response.notification.request.content.userInfo["go"] as? String ?? "log"
         DispatchQueue.main.async {
-            if let open = self.openLog { open() } else { self.tapped = true }
+            if let open = self.open { open(go) } else { self.tapped = go }
             done()
         }
     }

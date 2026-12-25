@@ -65,7 +65,9 @@ final class Bridge: NSObject, WKURLSchemeHandler, WKScriptMessageHandlerWithRepl
     }
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-        Reminders.shared.openLog = { [weak webView] in webView?.evaluateJavaScript("document.querySelector('dialog[open]')||(location.hash='log')") }
+        Reminders.shared.open = { [weak webView] go in
+            webView?.evaluateJavaScript("fromNotice('\(["water", "prep"].contains(go) ? go : "log")')")
+        }
     }
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { webView.reload() }
