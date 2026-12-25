@@ -196,12 +196,14 @@ dialog h2{font-size:32px;margin-bottom:8px}
 #edit form>*,#ent form>*{margin-bottom:14px}
 .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .ei{display:grid;grid-template-columns:72px 96px minmax(0,1fr) 44px;gap:6px;margin-bottom:6px}.ei button{padding:0}
+#selbar{position:fixed;inset:auto 0 0;z-index:6;display:flex;justify-content:center;align-items:center;gap:8px;min-height:65px;background:var(--bg);border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px))}body:has(#selbar:not([hidden])) :is(nav,#selgo){visibility:hidden}#selbar button{flex:0 1 200px;justify-content:center;white-space:nowrap}#selbar button:disabled{opacity:.4}
+.sb{position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:0;border:0;border-radius:6px;background:none;z-index:1}.sb i{position:absolute;right:10px;top:10px;width:34px;height:34px;display:grid;place-items:center;border:2px solid #fff;border-radius:50%;background:#000;color:#000}.sb svg{width:20px;fill:none;stroke:transparent;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.sb[aria-pressed=true] i{background:#fff}.sb[aria-pressed=true] svg{stroke:#000}.card:has(.sb[aria-pressed=true]) .pic{outline:3px solid var(--ink);outline-offset:-3px}.card:has(.sb[aria-pressed=false]) .pic{opacity:.6}
 #toast{position:fixed;inset:auto;margin:0;border:0;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:var(--inv);padding:12px 20px;border-radius:24px;width:max-content;max-width:calc(100vw - 32px);z-index:9}
 @media(min-width:701px){.finder .top{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.sliders{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.det,.hero{grid-template-columns:minmax(0,1fr)}.hero svg{order:-1;max-height:250px}.pw{position:relative;top:0}.pw .pic{aspect-ratio:1}
 .finder{padding-block:14px}.finder .top{grid-template-columns:minmax(0,1fr) auto}#ftog{display:block}.finder.shut #more{display:none}
-#grid{grid-template-columns:1fr 1fr;gap:24px 12px}.card h3{font-size:16px}.row{grid-template-columns:1fr;gap:0}
+#grid{grid-template-columns:1fr 1fr;gap:24px 12px}.bar #count{flex:1 0 100%}.bar #sort{flex:1}.card h3{font-size:16px}.row{grid-template-columns:1fr;gap:0}
 .mac,#ob .mac,#mr .mac{grid-template-columns:repeat(4,1fr);gap:16px 12px}.mac>div:not(.k) strong,.m3 strong{font-size:24px}.mac .k{grid-column:1/-1}.g,.gs{grid-template-columns:1fr 1fr}.ei{grid-template-columns:72px minmax(0,1fr) 44px;margin-bottom:14px}.ei>:nth-child(3){grid-row:1;grid-column:1/3}.ei>:nth-child(4){grid-row:1;grid-column:3}}
 @media(prefers-reduced-motion:no-preference){.card .pic img{transition:transform .4s}.card a:hover img{transform:scale(1.03)}}
 @media(max-width:700px){#c-meals{flex-wrap:wrap;gap:0 20px}#c-meals button{min-height:44px}}
@@ -247,7 +249,7 @@ dialog{max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-
       <svg viewBox="0 0 440 340" aria-hidden="true"><path fill="var(--ink)" transform="translate(66 18) scale(.6)" d="M234.0 88.0a22.0 22.0 0 0 1 44 0L270.0 196C270.0 229.0 278.0 240 321.0 240C355.12 240 374.0 268.32 374.0 310.8V420.0a20.0 20.0 0 0 1 -40 0V315.0a29.0 29.0 0 0 0 -58.0 0V420.0a20.0 20.0 0 0 1 -40 0V315.0a29.0 29.0 0 0 0 -58.0 0V420.0a20.0 20.0 0 0 1 -40 0V310.8C138.0 268.32 156.88 240 191.0 240C234.0 240 242.0 229.0 242.0 196z"/></svg>
     </div>
     <div id="lib" hidden>
-      <div class="bar"><h2 id="count"></h2><label class="vh" for="sort">Sort by</label><select id="sort"><option value="new">Newest first</option><option value="protein">Most protein</option><option value="kcal">Fewest calories</option><option value="time">Quickest</option></select></div>
+      <div class="bar"><h2 id="count"></h2><label class="vh" for="sort">Sort by</label><select id="sort"><option value="new">Newest first</option><option value="protein">Most protein</option><option value="kcal">Fewest calories</option><option value="time">Quickest</option></select><button type="button" id="selgo">Select</button></div>
       <div id="grid"></div>
       <p id="nores" hidden>No recipes match these filters. Widen a slider or remove an ingredient.</p>
     </div>
@@ -341,6 +343,7 @@ dialog{max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-
 <dialog id="prod" aria-labelledby="pdh"><h2 id="pdh"></h2><div id="pd" aria-live="polite"></div></dialog>
 <dialog id="ob" aria-label="Set up your profile"><form id="obf" novalidate></form></dialog>
 <dialog id="ask" aria-labelledby="askt"><h2 id="askt"></h2><p id="askp"></p><div class="end"><button id="ask-n">Cancel</button><button class="go" id="ask-y"></button></div></dialog>
+<div id="selbar" role="group" aria-label="Selected recipes" hidden><button type="button" id="selx">Cancel</button><button type="button" id="sela">Select all</button><button type="button" class="go" id="seld">Delete</button></div>
 <div id="toast" role="status" popover="manual" hidden></div>
 
 <script>
@@ -676,14 +679,34 @@ $('c-meals').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.meal=
 $('reset').onclick=()=>{F=F0();syncF()};
 $('ftog').onclick=()=>$('ftog').setAttribute('aria-expanded',!$('finder').classList.toggle('shut'));
 const syncF=()=>{$('q').value=F.q;$('sort').value=F.sort;drawSliders();drawLib()};
+/* select several recipes and delete them together; only recipes on screen can stay selected */
+let sel=null,shown=[],selBusy=false;
+const many=n=>n+(n===1?' recipe':' recipes');
+const selBtn=r=>`<button type="button" class="sb" data-sel="${esc(r.id)}" aria-pressed="${sel.has(r.id)}" aria-label="Select ${esc(r.title)}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i></button>`;
+function drawSel(){
+  $('selbar').hidden=!sel;if(!sel)return;const n=sel.size,all=n>0&&n===shown.length;
+  if(!selBusy)$('count').textContent=n?n+' selected':'Tap recipes to select';
+  $('sela').textContent=all?'Select none':'Select all';$('seld').textContent=selBusy?'Deleting…':n?`Delete ${n}`:'Delete';$('seld').disabled=!n||selBusy;$('sela').disabled=!shown.length||selBusy;$('selx').disabled=selBusy}
+function endSel(){if(sel&&!selBusy){sel=null;drawLib()}}
+async function removeRecipe(r){await db.doc('recipes/'+r.id).delete();if(picks[r.id])await db.doc('picks/'+r.id).delete();if(r.cover&&assets)assets.delete(r.cover).catch(()=>{})}
+$('selgo').onclick=()=>{sel=new Set();drawLib()};$('selx').onclick=()=>{endSel();$('selgo').focus({preventScroll:true})};
+$('sela').onclick=()=>{sel=new Set(sel.size===shown.length?[]:shown.map(r=>r.id));drawLib()};
+$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-sel]');if(!b||!sel||selBusy)return;const id=b.dataset.sel;sel.has(id)?sel.delete(id):sel.add(id);b.setAttribute('aria-pressed',sel.has(id));drawSel()});
+$('seld').onclick=async()=>{
+  const rs=shown.filter(r=>sel?.has(r.id)),n=rs.length;if(!n||selBusy)return;
+  const names=rs.slice(0,3).map(r=>r.title).join(', ')+(n>3?` and ${n-3} more`:'');
+  if(!await confirmBox(`Delete ${many(n)}?`,`${names}. ${n===1?'It and its picture':'They and their pictures'} will be gone for good.`,`Delete ${many(n)}`)||!sel)return;
+  selBusy=true;drawSel();let bad=0;
+  for(let i=0;i<n;i+=5)for(const x of await Promise.allSettled(rs.slice(i,i+5).map(removeRecipe)))if(x.status==='rejected'){bad++;console.error(x.reason)}
+  selBusy=false;if(bad){drawLib();toast(`${many(bad)} couldn't be deleted. Check your connection and try again.`)}else{endSel();toast(many(n)+' deleted')}};
 function drawLib(){
-  const has=recipes.length>0;$('loading').hidden=loaded||!!$('note').textContent.trim();$('empty').hidden=!loaded||has;$('lib').hidden=$('finder').hidden=!has;if(!has)return;
+  const has=recipes.length>0;$('loading').hidden=loaded||!!$('note').textContent.trim();$('empty').hidden=!loaded||has;$('lib').hidden=$('finder').hidden=!has;if(!has){shown=[];if(!selBusy)sel=null;$('selbar').hidden=true;return}
   $('toks').innerHTML=F.ing.map((t,i)=>`<button data-t="${i}" aria-label="Remove ${esc(t)}">${esc(t)} ×</button>`).join('');
   drawChips();
   const S={new:(a,b)=>b.createdAt-a.createdAt,protein:(a,b)=>b.protein-a.protein,kcal:(a,b)=>a.kcal-b.kcal,time:(a,b)=>(a.minutes||999)-(b.minutes||999)}[F.sort];
-  const rs=recipes.filter(r=>match(r)).sort(S);
+  const rs=recipes.filter(r=>match(r)).sort(S);shown=rs;if(sel)sel=new Set(rs.filter(r=>sel.has(r.id)).map(r=>r.id));
   $('count').textContent=rs.length===recipes.length?rs.length+(rs.length===1?' recipe':' recipes'):`${rs.length} of ${recipes.length} recipes`;$('nores').hidden=rs.length>0;$('nores').textContent=F.meal==='Favorites'&&!recipes.some(r=>r.fav)?"No favorites yet. Tap the star on a recipe's picture to keep it here.":F.meal&&!recipes.some(r=>inMeal(r,F.meal))?`Nothing in ${F.meal} yet. New recipes get sorted here by themselves, or edit a recipe to move it.`:'No recipes match these filters. Widen a slider or remove an ingredient.';
-  $('grid').innerHTML=rs.map(r=>`<article class="card"><a href="#r-${esc(r.id)}">${pic(r)}<h3>${esc(r.title)}</h3><p><b>${r.kcal}</b> cal, <b>${r.protein} g</b> protein</p><p>${r.carbs} g carbs, ${r.fat} g fat</p><p>${[r.fiber!=null&&r.fiber+' g fiber',r.minutes&&r.minutes+' min',r.cuisines[0]].filter(Boolean).map(esc).join(', ')}</p></a>${pickBtn(r)}<div class="ov">${starBtn(r)}</div></article>`).join('')}
+  $('grid').innerHTML=rs.map(r=>`<article class="card"><a href="#r-${esc(r.id)}"${sel?' inert':''}>${pic(r)}<h3>${esc(r.title)}</h3><p><b>${r.kcal}</b> cal, <b>${r.protein} g</b> protein</p><p>${r.carbs} g carbs, ${r.fat} g fat</p><p>${[r.fiber!=null&&r.fiber+' g fiber',r.minutes&&r.minutes+' min',r.cuisines[0]].filter(Boolean).map(esc).join(', ')}</p></a>${sel?selBtn(r):pickBtn(r)+`<div class="ov">${starBtn(r)}</div>`}</article>`).join('');drawSel()}
 const starBtn=r=>`<button type="button" class="star" data-fav="${esc(r.id)}" aria-pressed="${r.fav}" aria-label="Favorite ${esc(r.title)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.600 6.100.850-4.450 4.250 1.080 6.100L12 16.900l-5.430 2.900 1.080-6.100L3.200 9.450l6.100-.850z"/></svg></button>`;
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-fav]'),r=b&&recipes.find(r=>r.id===b.dataset.fav);if(!r)return;const on=!r.fav,box=b.closest('#grid,#detail');b.setAttribute('aria-pressed',on);
   try{await db.doc('recipes/'+r.id).update({fav:on});if(!b.isConnected&&document.activeElement===document.body)[...box.querySelectorAll('[data-fav]')].find(x=>x.dataset.fav===r.id)?.focus({preventScroll:true})}catch(x){b.setAttribute('aria-pressed',!on);dbErr(x)}});
@@ -729,7 +752,7 @@ ${sample?`<h3><label for="aq">Ask about this recipe</label></h3><form class="add
   if($('af')){$('aq').oninput=e=>ask.q=e.target.value;$('af').onsubmit=e=>{e.preventDefault();askAbout(r,sv,ask)}}
   $('detail').querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{scale[r.id]=Math.max(1,sv+ +b.dataset.s);drawDetail();$('detail').querySelector(`[data-s="${b.dataset.s}"]`).focus();if(picks[r.id])setServ(r.id,scale[r.id])});
   $('ed').onclick=()=>openEdit(r.id,r);
-  $('del').onclick=async()=>{if(!await confirmBox('Delete this recipe?',`${r.title} and its picture will be gone for good.`,'Delete recipe'))return;try{await db.doc('recipes/'+r.id).delete();if(picks[r.id])await db.doc('picks/'+r.id).delete();location.hash='recipes';if(r.cover&&assets)assets.delete(r.cover).catch(()=>{})}catch(e){dbErr(e)}}}
+  $('del').onclick=async()=>{if(!await confirmBox('Delete this recipe?',`${r.title} and its picture will be gone for good.`,'Delete recipe'))return;try{await removeRecipe(r);location.hash='recipes'}catch(e){dbErr(e)}}}
 
 /* ---------- edit ---------- */
 const eiRow=i=>`<div class="ei"><input value="${i.qty??''}" aria-label="Amount" placeholder="Qty" inputmode="decimal"><select aria-label="Unit">${UNITS.map(u=>`<option${u===i.unit?' selected':''}>${u}</option>`).join('')}</select><input value="${esc(i.name)}" aria-label="Ingredient" placeholder="Ingredient"><button type="button" aria-label="Remove">×</button></div>`;
@@ -1252,7 +1275,7 @@ $('n-del').onclick=async()=>{const{d,id,e}=ent;try{await saveDay(d,{[id]:null});
 $('enf').onsubmit=async e=>{e.preventDefault();const{d,id}=ent,n=readEnt();try{if(id)await saveDay(d,{[id]:n});else await addEntries(d,[{...n,by:'you'}]);$('ent').close()}catch(x){dbErr(x)}};
 
 /* ---------- routing and data ---------- */
-function route(){const h=location.hash.slice(1),d=h.startsWith('r-');const was=view.h;view={h,id:d?h.slice(2):null};const at=d?'detail':['log','week','groceries','profile'].includes(h)?h:'recipes';for(const v of['recipes','detail','log','week','groceries','profile'])$('v-'+v).hidden=v!==at;$('add').hidden=!['recipes','detail'].includes(at);
+function route(){const h=location.hash.slice(1),d=h.startsWith('r-');const was=view.h;view={h,id:d?h.slice(2):null};const at=d?'detail':['log','week','groceries','profile'].includes(h)?h:'recipes';for(const v of['recipes','detail','log','week','groceries','profile'])$('v-'+v).hidden=v!==at;$('add').hidden=!['recipes','detail'].includes(at);if(at!=='recipes')endSel();
   for(const v of['recipes','log','week','groceries','profile'])v===at||d&&v==='recipes'?$('nav-'+v).setAttribute('aria-current','page'):$('nav-'+v).removeAttribute('aria-current');if(at==='log')drawLog();if(at==='profile'){drawMe();if(was!==h)pTab('me')}
   if(d)drawDetail();if(was!==h&&was!=null)scrollTo(0,$('v-recipes').hidden?0:libY)}
 let libY=0;addEventListener('scroll',()=>{if(!$('v-recipes').hidden)libY=scrollY},{passive:true});
