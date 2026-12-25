@@ -16,6 +16,7 @@ Built in December 2026 with Claude Code. The code was written before this repo e
 10. **Habits, links and fiber.** The log gained a week and month calendar, a streak for days within 10% of the calorie goal, and a water log. The iPhone app gained timed reminders and recipes from a pasted link. Fiber joined the macros, estimated from the ingredients when a recipe doesn't state it.
 11. **Calculators, cup and badges.** Profile gained a macro calculator with six body goals, including body recomp, a water calculator and a bottle size. The log shows water as a cup that fills one bottle at a time. Streaks appear as badges under the name, and changing the calorie goal no longer affects past days.
 12. **Notifications page.** Profile gained a Notifications tab: a time for each meal, different times on any weekday, water nudges from every 30 minutes to every 4 hours, a weekly meal prep day and an end of day check. Tapping one opens the right place. Drinks joined the recipe categories, and all of them now fit on a phone screen.
+13. **Favorites.** A star on each recipe picture replaces the Favorite button, and Favorites is now a category next to Breakfast, Lunch and Dinner.
 
 ## How the iPhone app works
 

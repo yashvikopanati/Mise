@@ -81,7 +81,9 @@ label.f input,label.f select{margin-top:4px;font-weight:400}
 .job progress{grid-column:1/-1}
 progress{width:100%;height:4px;accent-color:var(--ink)}
 .det{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
-.det .pic{position:sticky;top:16px;max-height:80vh}
+.pw{position:sticky;top:16px;align-self:start}.pw .pic{max-height:80vh}
+.ov{position:absolute;inset:0 0 auto;aspect-ratio:4/5;pointer-events:none}.star{position:absolute;left:10px;bottom:10px;display:grid;place-items:center;width:46px;height:46px;min-height:0;padding:0;border:1px solid #fff6;border-radius:50%;background:#000;color:#fff;pointer-events:auto}.pw .star{left:14px;bottom:14px;width:54px;height:54px}
+.star svg{width:52%;fill:transparent;stroke:currentColor;stroke-width:1.800;stroke-linejoin:round;transition:fill .15s}.star[aria-pressed=true] svg{fill:currentColor}.star:active svg{transform:scale(.85)}
 .det h2{font-size:clamp(38px,4.5vw,54px)}
 .det h3{font-size:20px;margin:32px 0 8px}
 .meta{color:var(--soft);margin:12px 0 18px}
@@ -197,7 +199,7 @@ dialog h2{font-size:32px;margin-bottom:8px}
 #toast{position:fixed;inset:auto;margin:0;border:0;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:var(--inv);padding:12px 20px;border-radius:24px;width:max-content;max-width:calc(100vw - 32px);z-index:9}
 @media(min-width:701px){.finder .top{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.sliders{grid-template-columns:1fr 1fr}}
-@media(max-width:700px){.det,.hero{grid-template-columns:minmax(0,1fr)}.hero svg{order:-1;max-height:250px}.det .pic{position:static;aspect-ratio:1}
+@media(max-width:700px){.det,.hero{grid-template-columns:minmax(0,1fr)}.hero svg{order:-1;max-height:250px}.pw{position:relative;top:0}.pw .pic{aspect-ratio:1}
 .finder{padding-block:14px}.finder .top{grid-template-columns:minmax(0,1fr) auto}#ftog{display:block}.finder.shut #more{display:none}
 #grid{grid-template-columns:1fr 1fr;gap:24px 12px}.card h3{font-size:16px}.row{grid-template-columns:1fr;gap:0}
 .mac,#ob .mac,#mr .mac{grid-template-columns:repeat(4,1fr);gap:16px 12px}.mac>div:not(.k) strong,.m3 strong{font-size:24px}.mac .k{grid-column:1/-1}.g,.gs{grid-template-columns:1fr 1fr}.ei{grid-template-columns:72px minmax(0,1fr) 44px;margin-bottom:14px}.ei>:nth-child(3){grid-row:1;grid-column:1/3}.ei>:nth-child(4){grid-row:1;grid-column:3}}
@@ -356,7 +358,7 @@ const MAC=[['kcal','Calories',1500,25,''],['protein','Protein',100,5,' g'],['car
 const fib=v=>v==null||v===''||!Number.isFinite(+v)||+v<0?null:Math.round(+v),fibT=v=>v==null?'':`, ${v} g fiber`;
 const PER=6;
 const lean=r=>r.protein>=30&&r.protein*4>=.3*r.kcal;
-const QUICK=[['High protein',lean],['Under 500 cal',r=>r.kcal>0&&r.kcal<=500],['Under 30 min',r=>r.minutes>0&&r.minutes<=30],['Favorites',r=>r.fav],['Made before',r=>r.made>0],['My own',r=>r.mine]];
+const QUICK=[['High protein',lean],['Under 500 cal',r=>r.kcal>0&&r.kcal<=500],['Under 30 min',r=>r.minutes>0&&r.minutes<=30],['Made before',r=>r.made>0],['My own',r=>r.mine]];
 const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 let db,sample,assets,recipes=[],picks={},extras=[],ticks={},loaded=false,jobs=[],running=false,view={},scale={},editing=null,redo=null,ticksReady=false;
 const F0=()=>({q:'',ing:[],types:[],cuisines:[],quick:[],meal:'',r:Object.fromEntries(MAC.map(m=>[m[0],[0,m[2]]])),sort:'new'});
@@ -636,15 +638,16 @@ $('imp-go').onclick=()=>{
 const PAN=$('empty').querySelector('svg').outerHTML;
 const pic=r=>`<div class="pic">${r.cover&&/^[\w-]+$/.test(r.cover)?`<img src="/_blob/${r.cover}" alt="" loading="lazy">`:PAN}</div>`;
 const inCui=(r,c)=>r.cuisines.includes(c)||c==='Asian'&&r.cuisines.some(x=>ASIAN.includes(x));
+const inMeal=(r,m)=>m==='Favorites'?r.fav:r.meals.includes(m);
 const match=(r,skip)=>(!F.q||r.title.toLowerCase().includes(F.q.toLowerCase()))
  &&F.ing.every(t=>{const no=/^(no|without|-)\s*/.test(t)&&!/^no(?=[a-z])/.test(t),w=no?t.replace(/^(no|without|-)\s*/,''):t,k=keyOf(w);return!w||no!==r.ingredients.some(i=>(i.name+' '+i.buy).toLowerCase().includes(w)||keyOf(i.buy).includes(k)||keyOf(i.name).includes(k))})
- &&(skip==='meals'||!F.meal||r.meals.includes(F.meal))
+ &&(skip==='meals'||!F.meal||inMeal(r,F.meal))
  &&QUICK.every(([n,f])=>!F.quick.includes(n)||f(r))
  &&(skip==='types'||!F.types.length||F.types.some(t=>r.types.includes(t)))
  &&(skip==='cuisines'||!F.cuisines.length||F.cuisines.some(c=>inCui(r,c)))
  &&MAC.every(([k,,mx])=>{const[a,b]=F.r[k];return r[k]>=a&&(b>=mx||r[k]<=b)});
 function drawChips(){
-  {const el=$('c-meals'),foc=el.contains(document.activeElement)&&document.activeElement.dataset.m,x=el.scrollLeft,base=recipes.filter(r=>match(r,'meals'));el.innerHTML=['',...CATS].map(m=>`<button data-m="${m}" aria-pressed="${F.meal===m}">${m||'All'}<small>${m?base.filter(r=>r.meals.includes(m)).length:base.length}</small></button>`).join('');el.scrollLeft=x;if(foc!==false)[...el.children].find(b=>b.dataset.m===foc)?.focus({preventScroll:true})}
+  {const el=$('c-meals'),foc=el.contains(document.activeElement)&&document.activeElement.dataset.m,x=el.scrollLeft,base=recipes.filter(r=>match(r,'meals'));el.innerHTML=['','Favorites',...CATS].map(m=>`<button data-m="${m}" aria-pressed="${F.meal===m}">${m||'All'}<small>${m?base.filter(r=>inMeal(r,m)).length:base.length}</small></button>`).join('');el.scrollLeft=x;if(foc!==false)[...el.children].find(b=>b.dataset.m===foc)?.focus({preventScroll:true})}
   {const el=$('c-quick'),foc=el.contains(document.activeElement)&&document.activeElement.dataset.c;el.innerHTML=QUICK.map(([n])=>`<button data-c="${n}" aria-pressed="${F.quick.includes(n)}">${n}</button>`).join('');if(foc)[...el.children].find(b=>b.dataset.c===foc)?.focus({preventScroll:true})}
   {const n=F.types.length+F.cuisines.length+MAC.filter(([k,,mx])=>F.r[k][0]>0||F.r[k][1]<mx).length;$('ftog').textContent=n?`Filters (${n})`:'Filters'}
   for(const[id,all,has]of[['types',TYPES,(r,t)=>r.types.includes(t)],['cuisines',CUIS,inCui]]){
@@ -673,8 +676,11 @@ function drawLib(){
   drawChips();
   const S={new:(a,b)=>b.createdAt-a.createdAt,protein:(a,b)=>b.protein-a.protein,kcal:(a,b)=>a.kcal-b.kcal,time:(a,b)=>(a.minutes||999)-(b.minutes||999)}[F.sort];
   const rs=recipes.filter(r=>match(r)).sort(S);
-  $('count').textContent=rs.length===recipes.length?rs.length+(rs.length===1?' recipe':' recipes'):`${rs.length} of ${recipes.length} recipes`;$('nores').hidden=rs.length>0;$('nores').textContent=F.meal&&!recipes.some(r=>r.meals.includes(F.meal))?`Nothing in ${F.meal} yet. New recipes get sorted here by themselves, or edit a recipe to move it.`:'No recipes match these filters. Widen a slider or remove an ingredient.';
-  $('grid').innerHTML=rs.map(r=>`<article class="card"><a href="#r-${esc(r.id)}">${pic(r)}<h3>${esc(r.title)}</h3><p><b>${r.kcal}</b> cal, <b>${r.protein} g</b> protein</p><p>${r.carbs} g carbs, ${r.fat} g fat</p><p>${[r.fiber!=null&&r.fiber+' g fiber',r.minutes&&r.minutes+' min',r.cuisines[0]].filter(Boolean).map(esc).join(', ')}</p></a>${pickBtn(r)}</article>`).join('')}
+  $('count').textContent=rs.length===recipes.length?rs.length+(rs.length===1?' recipe':' recipes'):`${rs.length} of ${recipes.length} recipes`;$('nores').hidden=rs.length>0;$('nores').textContent=F.meal==='Favorites'&&!recipes.some(r=>r.fav)?"No favorites yet. Tap the star on a recipe's picture to keep it here.":F.meal&&!recipes.some(r=>inMeal(r,F.meal))?`Nothing in ${F.meal} yet. New recipes get sorted here by themselves, or edit a recipe to move it.`:'No recipes match these filters. Widen a slider or remove an ingredient.';
+  $('grid').innerHTML=rs.map(r=>`<article class="card"><a href="#r-${esc(r.id)}">${pic(r)}<h3>${esc(r.title)}</h3><p><b>${r.kcal}</b> cal, <b>${r.protein} g</b> protein</p><p>${r.carbs} g carbs, ${r.fat} g fat</p><p>${[r.fiber!=null&&r.fiber+' g fiber',r.minutes&&r.minutes+' min',r.cuisines[0]].filter(Boolean).map(esc).join(', ')}</p></a>${pickBtn(r)}<div class="ov">${starBtn(r)}</div></article>`).join('')}
+const starBtn=r=>`<button type="button" class="star" data-fav="${esc(r.id)}" aria-pressed="${r.fav}" aria-label="Favorite ${esc(r.title)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.600 6.100.850-4.450 4.250 1.080 6.100L12 16.900l-5.430 2.900 1.080-6.100L3.200 9.450l6.100-.850z"/></svg></button>`;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-fav]'),r=b&&recipes.find(r=>r.id===b.dataset.fav);if(!r)return;const on=!r.fav,box=b.closest('#grid,#detail');b.setAttribute('aria-pressed',on);
+  try{await db.doc('recipes/'+r.id).update({fav:on});if(!b.isConnected&&document.activeElement===document.body)[...box.querySelectorAll('[data-fav]')].find(x=>x.dataset.fav===r.id)?.focus({preventScroll:true})}catch(x){b.setAttribute('aria-pressed',!on);dbErr(x)}});
 const pickBtn=r=>`<button class="pick" data-pick="${esc(r.id)}" aria-pressed="${!!picks[r.id]}">${picks[r.id]?'Picked':'Pick'}<span class="vh"> ${esc(r.title)} for this week</span></button>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b)togglePick(b.dataset.pick)});
 async function togglePick(id){const r=recipes.find(r=>r.id===id);if(!r)return;const d=db.doc('picks/'+id);try{if(picks[id])await d.delete();else{await d.set({servings:scale[id]||r.servings,at:Date.now()});toast(r.title+' added to this week')}}catch(e){dbErr(e)}}
@@ -699,9 +705,9 @@ function drawDetail(){
   const sv=scale[r.id]||r.servings,k=sv/r.servings,cals=r.protein*4+r.carbs*4+r.fat*9||1;
   const ask=asks[r.id]??={q:'',a:'',busy:false},ae=document.activeElement,keep=['notes','aq'].includes(ae?.id)?[ae.id,ae.selectionStart]:null;
   const m=(n,g,c)=>`<div><strong>${g} g</strong>${n}<i style="--w:${Math.round(g*c/cals*100)}%"></i></div>`;
-  $('detail').innerHTML=`<p style="margin:0 0 14px"><a href="#recipes" style="color:inherit;font-weight:600">Back to recipes</a></p><div class="det">${pic(r)}<div>
+  $('detail').innerHTML=`<p style="margin:0 0 14px"><a href="#recipes" style="color:inherit;font-weight:600">Back to recipes</a></p><div class="det"><div class="pw">${pic(r)}${starBtn(r)}</div><div>
 <h2>${esc(r.title)}</h2><p class="meta">${esc(r.summary)}<br>${[r.minutes&&r.minutes+' minutes',...r.meals,...r.cuisines,...r.types.filter(t=>!r.meals.includes(t))].filter(Boolean).map(esc).join(', ')}</p>
-<div class="acts"><button class="go pick" data-pick="${esc(r.id)}" aria-pressed="${!!picks[r.id]}">${picks[r.id]?'Picked for this week':'Add to this week'}</button><button id="ck">Cook</button><button id="lg">Log a serving</button><button id="fv" aria-pressed="${r.fav}">${r.fav?'Favorited':'Favorite'}</button><button id="md">${r.made?`Made ${r.made} time${r.made>1?'s':''}`:'I made this'}</button><button id="ed">Edit</button><button id="del">Delete</button></div>
+<div class="acts"><button class="go pick" data-pick="${esc(r.id)}" aria-pressed="${!!picks[r.id]}">${picks[r.id]?'Picked for this week':'Add to this week'}</button><button id="ck">Cook</button><button id="lg">Log a serving</button><button id="md">${r.made?`Made ${r.made} time${r.made>1?'s':''}`:'I made this'}</button><button id="ed">Edit</button><button id="del">Delete</button></div>
 <div class="mac"><div class="k"><strong>${r.kcal}</strong>calories</div>${m('protein',r.protein,4)}${m('carbs',r.carbs,4)}${m('fat',r.fat,9)}<div><strong>${r.fiber==null?'–':r.fiber+' g'}</strong>fiber<i style="--w:0%"></i></div></div>
 ${r.link?`<p class="fine">From <a href="${esc(r.link)}" target="_blank" rel="noopener noreferrer">${esc(hostOf(r.link))}</a></p>`:''}<p class="fine">Per serving. ${r.macrosFrom==='stated'?'Taken from the original recipe.':r.macrosFrom==='edited'?'Entered by you.':'Estimated by Claude from the ingredients.'}${r.unsure?' '+esc(r.unsure):''}${r.source?` From ${esc(r.source.book)}, page ${r.source.page}.`:''}${r.fiberEst&&r.macrosFrom!=='estimated'?' Fiber is estimated from the ingredients.':fibBusy.has(r.id)?' Working out the fiber from the ingredients.':''}</p>
 <div class="bar" style="margin:28px 0 8px"><h3 style="margin:0 auto 0 0">Ingredients</h3><div class="step"><button data-s="-1" aria-label="Fewer servings">−</button><output>${sv} serving${sv>1?'s':''}</output><button data-s="1" aria-label="More servings">+</button></div></div>
@@ -712,7 +718,7 @@ ${r.ingredients.some(i=>i.guess)?'<p class="fine">"About" means the original gav
 ${sample?`<h3><label for="aq">Ask about this recipe</label></h3><form class="add" id="af" style="margin:0"><input id="aq" value="${esc(ask.q)}" placeholder="How do I get this under 400 calories?" autocomplete="off"><button ${ask.busy?'disabled':''}>Ask</button></form><div class="ans" id="aa" aria-live="polite" ${ask.a?'':'hidden'}>${esc(ask.a)}</div>`:''}</div></div>`;
   if(keep){const el=$(keep[0]);if(el){el.focus({preventScroll:true});el.setSelectionRange(keep[1],keep[1])}}
   const upd=o=>db.doc('recipes/'+r.id).update(o).catch(dbErr);
-  $('fv').onclick=()=>upd({fav:!r.fav});$('md').onclick=()=>{upd({made:r.made+1});toast('Nice. Counted as made.')};$('ck').onclick=()=>cook(r);$('lg').onclick=()=>logRecipe(r);
+  $('md').onclick=()=>{upd({made:r.made+1});toast('Nice. Counted as made.')};$('ck').onclick=()=>cook(r);$('lg').onclick=()=>logRecipe(r);
   $('notes').oninput=e=>{const v=notes[r.id]=e.target.value.slice(0,4000);clearTimeout(nt[r.id]);nt[r.id]=setTimeout(()=>upd({notes:v}).then(()=>{if(notes[r.id]===v)delete notes[r.id]}),700)};
   if($('af')){$('aq').oninput=e=>ask.q=e.target.value;$('af').onsubmit=e=>{e.preventDefault();askAbout(r,sv,ask)}}
   $('detail').querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{scale[r.id]=Math.max(1,sv+ +b.dataset.s);drawDetail();$('detail').querySelector(`[data-s="${b.dataset.s}"]`).focus();if(picks[r.id])setServ(r.id,scale[r.id])});
